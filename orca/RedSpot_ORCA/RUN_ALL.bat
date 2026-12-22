@@ -25,6 +25,12 @@ call :molecule 4_azo_two_CC azo_two
 if errorlevel 1 goto stopped
 call :molecule 5_chain_7C chain7
 if errorlevel 1 goto stopped
+call :molecule 6_azo_one_CC_cis azo_one_cis
+if errorlevel 1 goto stopped
+call :molecule 7_azobenzene_cis_check azobenzene_cis
+if errorlevel 1 goto stopped
+call :molecule 8_azo_two_CC_cis azo_two_cis
+if errorlevel 1 goto stopped
 echo.
 echo %date% %time%  ALL FINISHED. Now double-click COLLECT_RESULTS.bat
 pause

@@ -1,10 +1,11 @@
 RED SPOT BANDS: ORCA RUN ON OMEN
 
 What it does: an independent check of the cloud results, with a larger basis
-set and ORCA's own treatment of vibration. Five molecules, two runs each.
+set and ORCA's own treatment of vibration. Eight molecules, two runs each.
 
  1. Wait until the ORCA calculation that is running now has finished.
- 2. Unzip this folder to F:\RedSpot_ORCA (a path with no spaces).
+ 2. Copy this folder to F:\RedSpot_ORCA (a path with no spaces). If you have the
+    older folder with five molecules, copy this one over it. Finished runs stay.
  3. Double-click RUN_ALL.bat and leave its window open.
     If ORCA is still busy, it says so and starts nothing.
  4. Look at the first line that says "diazo_abs: finished". The diazo compound is
@@ -27,3 +28,7 @@ What the cloud run gave, for comparison (6-31G(d) basis set, 300 K)
   azo_one                       426 nm        180
   azo_two                       429 nm        1190
   chain7, before correction     370 nm        233000
+  azo_one_cis                   454 nm        1550
+  azobenzene_cis                448 nm        not run with vibration (measured: 425 nm,
+                                              1050, with a second band at 453 nm, 510)
+  azo_two_cis                   not finished

@@ -6,11 +6,14 @@ SETS=[('1_diazo','DZ2','diazo',0,'diazo compound C4H6N2, one C=C'),
       ('2_azobenzene_check','AB','azobenzene',0,'trans-azobenzene C12H10N2, checks the method against measured values'),
       ('3_azo_one_CC','AZ1','azo_one',0,'azo compound C6H10N2, one C=C on each side'),
       ('4_azo_two_CC','AZ2','azo_two',0,'azo compound C10H14N2, two C=C on each side'),
-      ('5_chain_7C','Cy7','chain7',1,'7-carbon chain C7H11N2+, a nitrogen on each end')]
+      ('5_chain_7C','Cy7','chain7',1,'7-carbon chain C7H11N2+, a nitrogen on each end'),
+      ('6_azo_one_CC_cis','AZ1c','azo_one_cis',0,'cis azo compound C6H10N2, one C=C on each side'),
+      ('7_azobenzene_cis_check','ABc','azobenzene_cis',0,'cis-azobenzene C12H10N2, checks the method against measured values'),
+      ('8_azo_two_CC_cis','AZ2c','azo_two_cis',0,'cis azo compound C10H14N2, two C=C on each side')]
 LV='CAM-B3LYP def2-TZVP(-f) def2/J RIJCOSX TightSCF'
 crlf=lambda p,t: open(p,'w',newline='').write(t.replace('\r','').replace('\n','\r\n'))
 for f,k,n,q,desc in SETS:
-    d=json.load(open(f'{C}/vib_{k}.json')); os.makedirs(f'{O}/{f}')
+    p=f'{C}/vib_{k}.json'; d=json.load(open(p if os.path.exists(p) else f'{C}/shape_{k}.json')); os.makedirs(f'{O}/{f}')
     xyz='\n'.join('%-2s %12.6f %12.6f %12.6f'%(e,*p) for e,p in zip(d['el'],d['x']))
     crlf(f'{O}/{f}/{n}.inp',f"""# {desc}
 # Step 1: best geometry and vibrations of the ground state
@@ -121,10 +124,11 @@ exit /b 0
 crlf(O+'/START_HERE.txt','''RED SPOT BANDS: ORCA RUN ON OMEN
 
 What it does: an independent check of the cloud results, with a larger basis
-set and ORCA's own treatment of vibration. Five molecules, two runs each.
+set and ORCA's own treatment of vibration. Eight molecules, two runs each.
 
  1. Wait until the ORCA calculation that is running now has finished.
- 2. Unzip this folder to F:\\RedSpot_ORCA (a path with no spaces).
+ 2. Copy this folder to F:\\RedSpot_ORCA (a path with no spaces). If you have the
+    older folder with five molecules, copy this one over it. Finished runs stay.
  3. Double-click RUN_ALL.bat and leave its window open.
     If ORCA is still busy, it says so and starts nothing.
  4. Look at the first line that says "diazo_abs: finished". The diazo compound is
@@ -147,4 +151,8 @@ What the cloud run gave, for comparison (6-31G(d) basis set, 300 K)
   azo_one                       426 nm        180
   azo_two                       429 nm        1190
   chain7, before correction     370 nm        233000
+  azo_one_cis                   454 nm        1550
+  azobenzene_cis                448 nm        not run with vibration (measured: 425 nm,
+                                              1050, with a second band at 453 nm, 510)
+  azo_two_cis                   not finished
 ''')

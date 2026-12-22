@@ -12,6 +12,7 @@ def modes(h,mass,x):
         T[a,a::3]=1; ax=np.eye(3)[a]; T[3+a]=np.cross(ax,y).ravel()
     q,_=np.linalg.qr((T*m).T); P=np.eye(3*n)-q@q.T; w,U=np.linalg.eigh(P@(h/np.outer(m,m))@P)
     k=np.argsort(abs(w))[6:]; k=k[np.argsort(w[k])]; return np.sign(w[k])*abs(w[k])**.5*CM,U[:,k]
+TIGHT,SOFT=6e-5,.0025   # stop when every force is below TIGHT (hartree/bohr). The flat trans molecules, Cy7 and DZ2 were run with 2.5e-4 and .012; the twisted cis shapes need the tighter values
 def opt(A,q,log):
     el=[a[0] for a in A]; x=np.array([a[1] for a in A],float)/lib.param.BOHR
     def fg(x,dm):
@@ -21,14 +22,14 @@ def opt(A,q,log):
     n=len(el); mf=dft.RKS(mol).density_fit(); mf.xc='b3lyp'; mf.grids.level=1; mf.kernel(); h=mf.Hessian().kernel().transpose(0,2,1,3).reshape(3*n,3*n)
     log('start hessian done')
     dm=None; e0=None
-    for it in range(25):
+    for it in range(45):
         e,g,mf=fg(x,dm); dm=mf.make_rdm1()
         if it: 
             s=(x-xo).ravel(); y=g-go; hs=h@s
             if s@y>1e-8: h=h+np.outer(y,y)/(s@y)-np.outer(hs,hs)/(s@hs)
         log('opt %d E %.7f gmax %.6f grms %.6f'%(it,e,abs(g).max(),(g**2).mean()**.5))
-        if abs(g).max()<2.5e-4: break
-        w,U=np.linalg.eigh(h); w=np.maximum(abs(w),.012); t=U.T@g; t[:]=t; st=-(U@(t/w)); st*=min(1,.3/abs(st).max()); xo,go=x.copy(),g.copy(); x=x+st.reshape(-1,3)
+        if abs(g).max()<TIGHT: break
+        w,U=np.linalg.eigh(h); w=np.maximum(abs(w),SOFT); t=U.T@g; t[:]=t; st=-(U@(t/w)); st*=min(1,.3/abs(st).max()); xo,go=x.copy(),g.copy(); x=x+st.reshape(-1,3)
     return el,x,mf,e
 
 def numhess(el,x,q,mf0,log,st=0.01):

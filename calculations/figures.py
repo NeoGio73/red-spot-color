@@ -14,7 +14,7 @@ SCR = load('screen/data/screen_final.json'); BANDS, MW_SALT = SCR['bands'], SCR[
 B48 = load('lab_film/blout_fields_1948_spectra.json'); B48 = {n: np.array(B48[str(n)] if isinstance(B48, dict) else B48[n]) for n in (1, 2, 3, 4)}   # [nm, log10 of L/(mol cm)]
 FILM = load('lab_film/carlson_2016_curves.json'); WL, film, above = (np.array(FILM[k]) for k in ('WL', 'film', 'ex'))   # nm; L/(g cm), density 1 g/cm3 assumed; the same above the flat 720-740 nm level
 MWaz = lambda n: 12.011*(4+4*n)+1.008*(8+4*n)+28.014                                                # azine with n C=C on each side
-MW = {'DZ2': 82.11, 'AZ1': 110.16, 'AB': 182.22, 'AZ2': 162.24, 'Cy7': 123.18}; ION = {'Cy5': 97.14, 'Cy7': 123.18, 'Cy9': 149.21}
+MW = {'DZ2': 82.11, 'AZ1': 110.16, 'AB': 182.22, 'AZ2': 162.24, 'Cy7': 123.18, 'AZ1c': 110.16}; ION = {'Cy5': 97.14, 'Cy7': 123.18, 'Cy9': 149.21}
 
 # ---------------------------------------------------------------- 1. screen of small molecules, each in one fixed shape
 def screen():
@@ -72,14 +72,14 @@ def vibration():
     print('\nFourth test: bands with vibration at 300 K')
     for k in MW: print(f'  {k:4s} {HC/P[k][0]:4.0f} nm   width {P[k][1]:5.0f} cm-1   strength {band(P[k], HC/P[k][0]):7.0f} +- {np.std([band(p, HC/p[0]) for p in BS[k]]):.0f} L/(mol cm)   f {P[k][2]:.5f}')
     chain = lambda k, fw: BANDS[k][0][1]*BANDS[k][0][2]*1.665/fw*np.exp(-4*np.log(2)*((1e7/WL-1e7/BANDS[k][0][0])/fw)**2)/ION[k]
-    for name, cols in {'azo, one C=C each side': [band(P['AZ1'], WL)/MW['AZ1']], 'same, 0.15 eV redder and twice as strong': [band(P['AZ1'], WL, -.15, 2)/MW['AZ1']], 'azo, two C=C each side': [band(P['AZ2'], WL)/MW['AZ2']], 'diazo, one C=C': [band(P['DZ2'], WL)/MW['DZ2']],
+    for name, cols in {'azo, one C=C each side': [band(P['AZ1'], WL)/MW['AZ1']], 'same, 0.15 eV redder and twice as strong': [band(P['AZ1'], WL, -.15, 2)/MW['AZ1']], 'cis azo, one C=C each side': [band(P['AZ1c'], WL)/MW['AZ1c']], 'same, 0.10 eV redder': [band(P['AZ1c'], WL, -.10)/MW['AZ1c']], 'same, 0.10 eV bluer': [band(P['AZ1c'], WL, .10)/MW['AZ1c']], 'azo, two C=C each side': [band(P['AZ2'], WL)/MW['AZ2']], 'diazo, one C=C': [band(P['DZ2'], WL)/MW['DZ2']],
                        'capped chains, width from vibration': [chain(k, P['Cy7'][1]) for k in ION], 'capped chains, 4000 cm-1 wide': [chain(k, 4000) for k in ION]}.items():
         y, x, rms = fit(cols); print(f'  azines + {name:42s} misfit {rms:.3f} L/(g cm)   mass % (last {len(cols)}): {np.round(x[2:], 2)}')
     w = np.arange(400, 701, 2.); fig, ax = plt.subplots(figsize=(5.6, 3.7)); fig.subplots_adjust(left=.1, right=.97, top=.91, bottom=.14)
-    for k, c, ls, t in (('AZ2', '#B2401F', '-', 'Azo compound, two C=C on each side'), ('AZ1', '#2F6DB5', (0, (5, 2)), 'Azo compound, one C=C on each side'), ('DZ2', '#3F7D5A', (0, (1.5, 1.5)), 'Diazo compound, one C=C')):
+    for k, c, ls, t in (('AZ1c', '#2F6DB5', '-', 'Short azo compound, cis'), ('AZ2', '#B2401F', (0, (7, 2, 1.5, 2)), 'Longer azo compound, trans'), ('AZ1', '#2F6DB5', (0, (5, 2)), 'Short azo compound, trans'), ('DZ2', '#3F7D5A', (0, (1.5, 1.5)), 'Diazo compound, one C=C')):
         if k == 'AZ1': s = WL <= 700; ax.plot(WL[s], above[s], lw=0, marker='o', ms=3.4, color='#111111', mec='none', label='Red solid, measured (Carlson 2016)', zorder=4)
         lo, hi = np.percentile([band(p, w)/MW[k] for p in BS[k]], [16, 84], axis=0); ax.fill_between(w, lo, hi, color=c, alpha=.16, lw=0); ax.plot(w, band(P[k], w)/MW[k], color=c, ls=ls, lw=1.8, label=t)
-    ax.set_xlim(393, 707); ax.set_ylim(0, 10.2); ax.legend(loc='upper right'); ax.set_xlabel('Wavelength (nm)'); ax.set_ylabel('Absorption per gram, L/(g·cm)'); ax.set_title('Only the longer azo compound absorbs more than the red solid')
+    ax.set_xlim(393, 650); ax.set_yscale('log'); ax.set_ylim(.05, 40); ax.set_yticks([.1, 1, 10]); ax.set_yticklabels(['0.1', '1', '10']); ax.minorticks_off(); ax.legend(loc='upper right'); ax.set_xlabel('Wavelength (nm)'); ax.set_ylabel('Absorption per gram, L/(g·cm)'); ax.set_title('Cis makes the short azo compound strong enough from 410 to 545 nm')
     fig.savefig(OUT+'vibration_test.png'); plt.close(fig)
 
 if __name__ == '__main__': os.makedirs(OUT, exist_ok=True); screen(); film_fits(); vibration(); print('\nfigures written to', os.path.normpath(OUT))
