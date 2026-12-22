@@ -1,0 +1,29 @@
+RED SPOT BANDS: ORCA RUN ON OMEN
+
+What it does: an independent check of the cloud results, with a larger basis
+set and ORCA's own treatment of vibration. Five molecules, two runs each.
+
+ 1. Wait until the ORCA calculation that is running now has finished.
+ 2. Unzip this folder to F:\RedSpot_ORCA (a path with no spaces).
+ 3. Double-click RUN_ALL.bat and leave its window open.
+    If ORCA is still busy, it says so and starts nothing.
+ 4. Look at the first line that says "diazo_abs: finished". The diazo compound is
+    the smallest molecule, so it shows first whether everything works.
+ 5. If the window says FAILED, stop there and send Claude the .out file it names.
+ 6. If Omen shuts down or you close the window, double-click RUN_ALL.bat again.
+    Finished calculations are skipped.
+ 7. When it says ALL FINISHED, double-click COLLECT_RESULTS.bat.
+ 8. Upload the files in the RESULTS folder to the chat.
+
+Settings: CAM-B3LYP, def2-TZVP(-f), gas phase, 298 K, 8 cores, 3000 MB per core.
+The .spectrum files give absorption in L/(mol cm) against wavenumber in cm-1.
+These files were written for ORCA 6.1.1 and have not been run in ORCA yet.
+
+What the cloud run gave, for comparison (6-31G(d) basis set, 300 K)
+
+  Molecule                      Band center   Strength, L/(mol cm)
+  diazo                         502 nm        21
+  azobenzene                    460 nm        590   (measured: 443 nm, 460)
+  azo_one                       426 nm        180
+  azo_two                       429 nm        1190
+  chain7, before correction     370 nm        233000

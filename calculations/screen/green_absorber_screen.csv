@@ -1,0 +1,15 @@
+molecule,formula,strongest band (nm),strongest molar absorptivity (L/mol/cm),calculated bands above 380 nm,"B3LYP first two bands, nm (oscillator strength)"
+"amino azine, short",C6H10N4,269,125101,none,"358 (0.001), 284 (2.313)"
+"amino azine, long",C10H14N4,331,186120,none,"417 (0.001), 358 (3.492)"
+"azo, one C=C each side",C6H10N2,246,92189,"433 nm, eps 0","460 (0.000), 250 (1.812)"
+"azo, two C=C each side",C10H14N2,322,164125,"463 nm, eps 1","518 (0.000), 325 (3.494)"
+amino azo,C4H8N4,272,100733,none,"393 (0.000), 269 (2.052)"
+"diazo, dimethyl",C3H6N2,455,0,"455 nm, eps 0","451 (0.000), 182 (0.012)"
+"diazo, one C=C",C4H6N2,207,47735,"465 nm, eps 2","488 (0.000), 214 (0.000)"
+dimethyl tetrazine,C4H6N4,509,697,"509 nm, eps 697","561 (0.007), 355 (0.000)"
+HCN tetramer (cis),C4H4N4,237,32296,none,"278 (0.001), 243 (0.572)"
+"N-capped chain, 5 C, neutral",C5H8N2,240,84796,none,"282 (0.003), 244 (1.536)"
+"N-capped chain, 7 C, neutral",C7H10N2,279,115588,none,"294 (0.002), 289 (1.934)"
+"N-capped chain, 5 C, protonated",C5H9N2+,372,96010,none,-
+"N-capped chain, 7 C, protonated",C7H11N2+,471,173843,"471 nm, eps 173843",-
+"N-capped chain, 9 C, protonated",C9H13N2+,575,222804,"575 nm, eps 222804",-

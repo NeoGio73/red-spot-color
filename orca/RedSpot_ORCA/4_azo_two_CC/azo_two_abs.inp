@@ -1,0 +1,19 @@
+# azo compound C10H14N2, two C=C on each side
+# Step 2: first absorption band, with vibration (Franck-Condon and Herzberg-Teller)
+! CAM-B3LYP def2-TZVP(-f) def2/J RIJCOSX TightSCF ESD(ABS)
+%maxcore 3000
+%pal nprocs 8 end
+%tddft
+  nroots 5
+  iroot 1
+end
+%esd
+  gshessian "azo_two.hess"
+  hessflag vg
+  doht true
+  temp 298.15
+  lines gauss
+  inlinew 250
+end
+
+* xyzfile 0 1 azo_two.xyz

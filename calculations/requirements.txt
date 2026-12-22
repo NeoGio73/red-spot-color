@@ -1,0 +1,4 @@
+numpy
+scipy
+matplotlib
+pyscf==2.15.1
