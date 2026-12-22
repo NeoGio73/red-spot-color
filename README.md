@@ -47,7 +47,7 @@ Molecule codes: `DZ2` diazo, `AZ1` azo with one C=C on each side, `AZ2` azo with
 ## Methods
 
 - **Shapes in the screen:** GFN2-xTB, all-trans. The tetrazine ring is a flat B3LYP/6-31G(d) shape.
-- **Shapes and vibrations of the five molecules:** B3LYP/6-31G(d), gas phase.
+- **Shapes and vibrations of the five molecules:** B3LYP/6-31G(d), gas phase. The saved diazo vibrations came from an analytic calculation, and the other four from the faster numerical one in `vib_geo.py`. Rerunning that script on the diazo compound changes its frequencies by up to 20 cm⁻¹.
 - **Excitations:** CAM-B3LYP/6-31G(d), gas phase, with PySCF. The neutral molecules use the Tamm-Dancoff approximation. The charged chains use full TD-DFT and are shifted by 0.84 eV, the average error for three measured dyes of the same type.
 - **Lab solid:** absorption index read from the vector curve in Figure 3 of Carlson et al., with an assumed density of 1 g/cm³.
 
