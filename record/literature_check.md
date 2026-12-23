@@ -18,7 +18,7 @@ Literature check for the Red Spot color project, December 22, 2026.
 | [Baines 2019](https://doi.org/10.1016/j.icarus.2019.04.008) (not read in full) | Argues for the same solid in a thin layer on top of the storm. | Same. |
 | [Braude 2020](https://doi.org/10.1016/j.icarus.2019.113589) | One coloring material can fit both a brown belt and the storm, but it needs a steeper slope toward the blue than Carlson's solid has. It also needs at least 10 times more acetylene than models supply. | The real material may differ from the lab solid. |
 | [Anguiano-Arteaga 2026](https://doi.org/10.1016/j.icarus.2026.117008) | The storm carries 20 to 40 µg/cm² of colored haze. Standard ammonia and acetylene chemistry builds up only about 0.1 µg/cm². | A haze made only of this solid is hard to supply. |
-| [Alexander 2026](https://doi.org/10.1093/mnras/stag1936) (not read in full) | Two-angle telescope data put the coloring material in the main cloud, near 1.4 bar, in the storm too. | Conflicts with a thin layer on top. |
+| [Alexander 2026](https://doi.org/10.1093/mnras/stag1936) | Two-angle telescope data put the coloring material in the main cloud, near 1.4 bar, in the storm too. | Conflicts with a thin layer on top. |
 | [Irwin 2026](https://doi.org/10.48550/arXiv.2607.25542) (preprint) | Near the equator, most of the coloring material is at 1 to 2 bar. The authors say it may not be Carlson's material at all. They did not analyze the storm. | Same conflict. |
 | [Loeffler 2016](https://doi.org/10.1016/j.icarus.2016.02.010) (not read in full) | Proposes irradiated ammonium hydrosulfide instead. Later papers object that its spectrum has a band near 600 nm that the storm lacks. | The main rival explanation. |
 
@@ -34,4 +34,4 @@ Literature check for the Red Spot color project, December 22, 2026.
 - Four OpenAlex searches and about a dozen web searches. They paired Jupiter, the Great Red Spot or tholins (reddish lab solids) with azo, azine, cyanine, amidinium, polymethine, cis and trans, and quantum chemistry.
 - "Not found" means not found by these searches. A thesis or a talk could still hold one of these ideas.
 
-Coverage: Carlson 2016 and Keane 2017 were read from the papers themselves. Sromovsky 2017, Braude 2020, Anguiano-Arteaga 2026 and Irwin 2026 came as automatic summaries of their full text, so check an exact number against the paper before reusing it. Whether the Irwin preprint has been withdrawn was not checked.
+Coverage: Carlson 2016, Keane 2017 and Alexander 2026 were read from the papers themselves. Sromovsky 2017, Braude 2020, Anguiano-Arteaga 2026 and Irwin 2026 came as automatic summaries of their full text, so check an exact number against the paper before reusing it. Whether the Irwin preprint has been withdrawn was not checked.

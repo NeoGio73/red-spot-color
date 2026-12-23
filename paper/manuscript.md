@@ -34,7 +34,7 @@ The results do not identify the colored molecules in the solid. They rule out so
 
 ### Calculated spectra
 
-All molecules were treated in the gas phase with PySCF,[@sun2020] using density fitting.
+All molecules were treated in the gas phase with PySCF,[@sun2020] using density fitting. The code for the calculations and the analysis was written and run with an AI system, as described in the Acknowledgments.
 
 **Shapes.** The first screen used all-trans shapes from GFN2-xTB.[@bannwarth2019] The tetrazine ring was optimized separately, held flat, with B3LYP/6-31G(d).[@becke1993; @lee1988; @hariharan1973] The azo and diazo compounds and the plain charged chains were then optimized with B3LYP/6-31G(d) for the vibration calculations. The 22-chain family has GFN2-xTB shapes, and the cis azo family has B3LYP/6-31G(d) shapes. Coordinates and energies are given in the Supporting Information (Table S21 and the file of shapes).
 
@@ -253,10 +253,10 @@ The statements about color rest on gas-phase calculations. They hold with diffus
 
 **Corresponding author.** John Picione, Department of Biological and Physical Sciences, Daytona State College, Daytona Beach, Florida 32114, United States. Email: john_picione@daytonastate.edu. ORCID: 0009-0007-9182-9664.
 
-**Notes.** The author declares no competing financial interest. [OPEN: confirm]
+**Notes.** The author declares no competing financial interest.
 
 ## Acknowledgments
 
 This work received no funding.
 
-**Use of AI.** Claude Opus 5.6 (Anthropic), an AI system, was used in December 2026 to propose candidate molecules, write and run the calculation and analysis code, search the literature, and draft this text, at the direction of the author. [OPEN: say what the author checked.] The author takes full responsibility for the content.
+**Use of AI.** Claude Opus 5.6 (Anthropic) was used in December 2026, at the direction of the author, to propose candidate molecules, write and run the calculation and analysis code, prepare the figures, search the literature, and draft the text. The author ran the independent ORCA calculations. The author reviewed the scientific claims, data interpretations, equations, and cited references for accuracy, and takes full responsibility for the content of this publication. [OPEN: finish this review before submission]
