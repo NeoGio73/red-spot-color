@@ -2,7 +2,7 @@
 
 # Files that come with this document
 
-- **red_spot_shapes.xyz** holds all 63 molecular shapes used in the paper, one after another, in ångströms. The comment line of each gives its name, formula, charge, method, and energy. Most molecule viewers can open it. Table S17 lists the contents.
+- **red_spot_shapes.xyz** holds all 82 molecular shapes used in the paper, one after another, in ångströms. The comment line of each gives its name, formula, charge, method, and energy. Most molecule viewers can open it. Table S21 lists the contents.
 - **The repository** holds the vibrations, the excitations of every vibrating shape, the digitized curves, the ORCA input and output files, and the code for every fit, table, and figure: <https://github.com/NeoGio73/red-spot-color>. [OPEN: replace with the DOI of the archived version]
 
 Molecules are named here as in the paper. SMILES codes are given where a name could be unclear. In a charged chain, the double bonds of a SMILES code show only one of two resonance forms.
@@ -127,13 +127,49 @@ The mass axis was calibrated with nine strong peaks. Their errors before calibra
 
 *Heights are in % of the tallest peak. The carbon-13 column gives the height expected from the peak one unit lower. The ratio compares the peak with the one two units higher, which has two more hydrogens. The two ions outside 4 mDa are the unmethylated 7- and 9-carbon chains.*
 
-# Proton transfer from ammonium
+# Return of the cis azo compound
 
-**Table S15. Energies for the transfer of a proton from ammonium to the neutral chains**
+**Table S15. Energies along the routes that lead away from the short cis azo compound**
+
+@@S_BARRIER@@
+
+*B3LYP/6-31G(d), gas phase, density fitting. Energies are electronic and relative to the cis form of the same compound. The tops were found by following the lowest mode uphill, starting from guesses made with GFN2-xTB. For the two turns, the wave function is unrestricted with broken symmetry. The others are restricted. For azobenzene, the search was stopped when the energy changed by less than 0.05 kJ/mol per step, with a largest force of 0.001 hartree/bohr.*
+
+At the top of the turn in the short azo compound, the expectation value of *S*^2^ is @@BS2@@, as expected for two nearly unpaired electrons, and one vibration is imaginary (@@BI@@ cm^−1^). Vibrations lower the top by @@BZ@@ kJ/mol at zero temperature, and the free energy of activation is @@BG@@ kJ/mol at 298 K and nearly the same at 178 K. Vibrations below 50 cm^−1^ were raised to 50 for this. No vibrations were calculated at the other tops, so they are not proven to be tops of single steps. They only show that those routes cost much more.
+
+The ring forms when the two outer carbon atoms of the C=C–N=N–C=C chain join. It is a cyclic azine, 4,5-dimethyl-4,5-dihydropyridazine, with the same formula. It is more stable than both azo forms, but the way to it is much harder than the turn.
+
+The calculated barriers are too low. For azobenzene, the measured activation enthalpy is @@BH@@ kJ/mol and the activation entropy is @@BS@@ J/(mol·K), as quoted by Axelrod et al.[@axelrod2023] Table S16 therefore starts from these measured values and adds the difference of @@BDIF1@@ kJ/mol between the two calculated barriers. The last column doubles the difference, to show how strongly the time depends on it.
+
+**Table S16. Half-life of the cis form in the dark, estimated from azobenzene**
+
+@@S_HALF@@
+
+*Calculated with the Eyring equation. These are estimates for single molecules without a solid around them. A solid can slow the turn or speed it up, and light is not included.*
+
+# Proton transfer to the chains
+
+**Table S17. Energies for the transfer of a proton from ammonium to the neutral chains**
 
 @@S_PROTON@@
 
 *Reaction: chain + NH~4~^+^ → chain-H^+^ + NH~3~, gas phase. B3LYP energies in hartree with the zero-point energy from GFN2-xTB, at GFN2-xTB shapes. The last column gives the reaction energy with def2-TZVP and, in parentheses, with 6-31G(d).*
+
+**Table S18. One molecule of hydrogen cyanide beside a base**
+
+@@S_PAIRS@@
+
+*B3LYP-D3(BJ)/def2-TZVPD at B3LYP-D3(BJ)/6-31+G(d) shapes, with the continuum (IEF-PCM) in both steps. Electronic energies. A negative value means that the ion pair, base-H^+^ with CN^−^, is the more stable arrangement. “No ion pair” means that the pair started as ions gave the proton back while it relaxed.*
+
+**Table S19. Separate molecules and ions in a continuum**
+
+@@S_IONSEP@@
+
+*B3LYP-D3(BJ)/def2-TZVPD with IEF-PCM. Energies in hartree. The fourth column is the energy of base + HCN → base-H^+^ + CN^−^ with all four apart. The chains and DBU have GFN2-xTB shapes. The small molecules were optimized in the continuum with B3LYP-D3(BJ)/6-31+G(d).*
+
+**How far to trust these numbers.** The continuum undervalues the small ammonium ion. In acetonitrile, whose dielectric constant is near 36, protonated DBU has a measured p*K*~a~ of 24.31 and ammonium has 16.46.[@tshepelevitsh2019] The difference is @@MEAS@@ kJ/mol, and the calculation gives @@CALC@@ kJ/mol, which is @@OVER@@ kJ/mol too much. Water points the same way. There, ammonium and hydrogen cyanide are about equally strong acids, so moving the proton from one to the other should cost almost nothing, and the calculation gives +@@W78@@ kJ/mol at a dielectric constant of 78. The values for ammonia in Tables S18 and S19 are therefore too high, and the lead of the chains over ammonia is too large.
+
+DBU and the chains are both large ions, so their comparison should be better. DBU holds the proton more tightly than the 5- and 7-carbon chains, by about @@D5@@ kJ/mol in both cases. Counted from the measured value of DBU, the charged chains would have p*K*~a~ values of @@K5@@ and @@K7@@ in acetonitrile. Zero-point energies are not included. An error of two or three units would not be surprising.
 
 # Comparison with the storm
 
@@ -143,7 +179,7 @@ The paper compares the solid with the storm in a model without scattering. Light
 
 where *a* is the absorption per gram in L/(g·cm), *u* is the mass of haze per area in g/cm², and 1 L = 1000 cm³ makes the exponent a pure number. The value 0.08 is an assumed share of light that never reaches the haze. The charged chain is placed at 471 nm, as in Table 2 of the paper. The haze curve is then scaled so that its mean from 620 to 700 nm equals that of the Cassini spectrum of the storm.[@carlson2016] The amount *u* was chosen for the smallest average gap from 400 to 650 nm.
 
-**Table S16. Smallest gap between each haze and the storm**
+**Table S20. Smallest gap between each haze and the storm**
 
 @@S_STORM@@
 
@@ -151,8 +187,8 @@ where *a* is the absorption per gram in L/(g·cm), *u* is the mass of haze per a
 
 # Shapes and energies
 
-**Table S17. Contents of the file red_spot_shapes.xyz**
+**Table S21. Contents of the file red_spot_shapes.xyz**
 
 @@S_SHAPES@@
 
-*Energies are in hartree. Largest force: largest component of the GFN2-xTB gradient, in units of 10^−4^ hartree/bohr, given where the shape was optimized with GFN2-xTB. All these are below 2.5, which confirms that the shapes are optimized. For shapes from DFT, the vibrations in Table S4 or in the ORCA output confirm a minimum, except for the last six members of the cis azo family and the tetrazine, for which vibrations were not calculated. In the tetrazine, only the ring and the C–C bond lengths were optimized.*
+*Energies are in hartree. Largest force: largest component of the GFN2-xTB gradient, in units of 10^−4^ hartree/bohr, given where the shape was optimized with GFN2-xTB. All these are below 3.0, which confirms that the shapes are optimized. For shapes from DFT, the vibrations in Table S4 or in the ORCA output confirm a minimum, except for the last six members of the cis azo family and the tetrazine, for which vibrations were not calculated. For the shapes added for Tables S15 and S18, vibrations were calculated only at the top of the turn in the short azo compound. For the pairs with HCN, the energy is the one with def2-TZVPD, and ε is the dielectric constant. In the tetrazine, only the ring and the C–C bond lengths were optimized.*

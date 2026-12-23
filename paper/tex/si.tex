@@ -87,10 +87,10 @@ document}\label{files-that-come-with-this-document}}
 \begin{itemize}
 \tightlist
 \item
-  \textbf{red\_spot\_shapes.xyz} holds all 63 molecular shapes used in
+  \textbf{red\_spot\_shapes.xyz} holds all 82 molecular shapes used in
   the paper, one after another, in ångströms. The comment line of each
   gives its name, formula, charge, method, and energy. Most molecule
-  viewers can open it. Table S17 lists the contents.
+  viewers can open it. Table S21 lists the contents.
 \item
   \textbf{The repository} holds the vibrations, the excitations of every
   vibrating shape, the digitized curves, the ORCA input and output
@@ -1110,13 +1110,118 @@ the height expected from the peak one unit lower. The ratio compares the
 peak with the one two units higher, which has two more hydrogens. The
 two ions outside 4 mDa are the unmethylated 7- and 9-carbon chains.}
 
+\needspace{17.1\baselineskip}
+
+\hypertarget{return-of-the-cis-azo-compound}{%
+\section{12. Return of the cis azo
+compound}\label{return-of-the-cis-azo-compound}}
+
+\textbf{Table S15. Energies along the routes that lead away from the
+short cis azo compound}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.5145}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1383}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1222}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1350}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.0900}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Point
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Energy (kJ/mol)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+C--N=N--C twist (°)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Larger C--N=N angle (°)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+N--N (Å)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Short azo, cis & 0 & 7 & 123 & 1.267 \\
+Short azo, trans & −48.6 & 180 & 113 & 1.271 \\
+Top of the turn about N=N & 77.6 & 89 & 119 & 1.330 \\
+Top of the inversion & 132.2 & 72 & 177 & 1.238 \\
+Top of the ring closure & 130.1 & 1 & 122 & 1.337 \\
+Ring & −58.7 & 1 & 119 & 1.441 \\
+Azobenzene, cis & 0 & 10 & 124 & 1.249 \\
+Azobenzene, top of the turn about N=N & 71.1 & 86 & 122 & 1.306 \\
+\end{longtable}
+
+\emph{B3LYP/6-31G(d), gas phase, density fitting. Energies are
+electronic and relative to the cis form of the same compound. The tops
+were found by following the lowest mode uphill, starting from guesses
+made with GFN2-xTB. For the two turns, the wave function is unrestricted
+with broken symmetry. The others are restricted. For azobenzene, the
+search was stopped when the energy changed by less than 0.05 kJ/mol per
+step, with a largest force of 0.001 hartree/bohr.}
+
+At the top of the turn in the short azo compound, the expectation value
+of \emph{S}\textsuperscript{2} is 1.05, as expected for two nearly
+unpaired electrons, and one vibration is imaginary (293i
+cm\textsuperscript{−1}). Vibrations lower the top by 9.6 kJ/mol at zero
+temperature, and the free energy of activation is 67.9 kJ/mol at 298 K
+and nearly the same at 178 K. Vibrations below 50 cm\textsuperscript{−1}
+were raised to 50 for this. No vibrations were calculated at the other
+tops, so they are not proven to be tops of single steps. They only show
+that those routes cost much more.
+
+The ring forms when the two outer carbon atoms of the C=C--N=N--C=C
+chain join. It is a cyclic azine, 4,5-dimethyl-4,5-dihydropyridazine,
+with the same formula. It is more stable than both azo forms, but the
+way to it is much harder than the turn.
+
+The calculated barriers are too low. For azobenzene, the measured
+activation enthalpy is 88.3 kJ/mol and the activation entropy is −50.2
+J/(mol·K), as quoted by Axelrod et al.\textsuperscript{5} Table S16
+therefore starts from these measured values and adds the difference of
+6.5 kJ/mol between the two calculated barriers. The last column doubles
+the difference, to show how strongly the time depends on it.
+
+\needspace{9.8\baselineskip}
+
+\textbf{Table S16. Half-life of the cis form in the dark, estimated from
+azobenzene}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2492}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2524}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2492}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2492}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Temperature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Azobenzene, from the measured barrier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Barrier higher by 6.5 kJ/mol
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Barrier higher by 13 kJ/mol
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+25 °C & 1.6 days & 22 days & 304 days \\
+100 °C & 85 s & 12 min & 95 min \\
+−95 °C (178 K) & over 10\textsuperscript{8} years & over
+10\textsuperscript{8} years & over 10\textsuperscript{8} years \\
+\end{longtable}
+
+\emph{Calculated with the Eyring equation. These are estimates for
+single molecules without a solid around them. A solid can slow the turn
+or speed it up, and light is not included.}
+
 \needspace{15.4\baselineskip}
 
-\hypertarget{proton-transfer-from-ammonium}{%
-\section{12. Proton transfer from
-ammonium}\label{proton-transfer-from-ammonium}}
+\hypertarget{proton-transfer-to-the-chains}{%
+\section{13. Proton transfer to the
+chains}\label{proton-transfer-to-the-chains}}
 
-\textbf{Table S15. Energies for the transfer of a proton from ammonium
+\textbf{Table S17. Energies for the transfer of a proton from ammonium
 to the neutral chains}
 
 \begin{longtable}[]{@{}
@@ -1158,10 +1263,117 @@ energies in hartree with the zero-point energy from GFN2-xTB, at
 GFN2-xTB shapes. The last column gives the reaction energy with
 def2-TZVP and, in parentheses, with 6-31G(d).}
 
+\needspace{12.4\baselineskip}
+
+\textbf{Table S18. One molecule of hydrogen cyanide beside a base}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2660}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1699}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1891}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1410}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1122}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1218}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dielectric constant
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Ion pair − neutral pair (kJ/mol)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+N···H, neutral pair (Å)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+N--H, ion pair (Å)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+H···C, ion pair (Å)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ammonia & 1 (gas) & no ion pair & 2.02 & -- & -- \\
+& 10 & +17 & 1.88 & 1.10 & 1.73 \\
+& 40 & +5 & 1.87 & 1.08 & 1.80 \\
+Neutral chain, 5 C & 1 (gas) & no ion pair & 1.97 & -- & -- \\
+& 10 & −17 & 1.83 & 1.05 & 1.90 \\
+& 40 & −28 & 1.80 & 1.04 & 1.94 \\
+\end{longtable}
+
+\emph{B3LYP-D3(BJ)/def2-TZVPD at B3LYP-D3(BJ)/6-31+G(d) shapes, with the
+continuum (IEF-PCM) in both steps. Electronic energies. A negative value
+means that the ion pair, base-H\textsuperscript{+} with
+CN\textsuperscript{−}, is the more stable arrangement. ``No ion pair''
+means that the pair started as ions gave the proton back while it
+relaxed.}
+
+\needspace{13.2\baselineskip}
+
+\textbf{Table S19. Separate molecules and ions in a continuum}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2251}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1447}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1479}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1929}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1447}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1447}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dielectric constant
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Proton from ammonium (kJ/mol)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Proton from HCN, separate ions (kJ/mol)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Energy of the base
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Energy of its ion
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Ammonia & 10 & 0 & +72 & −56.595280 & −57.044872 \\
+& 40 & 0 & +29 & −56.596189 & −57.054707 \\
+Neutral chain, 5 C & 10 & −67 & +4 & −304.970080 & −305.445362 \\
+& 40 & −56 & −26 & −304.972485 & −305.452192 \\
+Neutral chain, 7 C & 10 & −69 & +3 & −382.413783 & −382.889623 \\
+& 40 & −56 & −27 & −382.416294 & −382.896163 \\
+DBU & 40 & −70 & −41 & −462.322192 & −462.807313 \\
+\end{longtable}
+
+\emph{B3LYP-D3(BJ)/def2-TZVPD with IEF-PCM. Energies in hartree. The
+fourth column is the energy of base + HCN → base-H\textsuperscript{+} +
+CN\textsuperscript{−} with all four apart. The chains and DBU have
+GFN2-xTB shapes. The small molecules were optimized in the continuum
+with B3LYP-D3(BJ)/6-31+G(d).}
+
+\textbf{How far to trust these numbers.} The continuum undervalues the
+small ammonium ion. In acetonitrile, whose dielectric constant is near
+36, protonated DBU has a measured p\emph{K}\textsubscript{a} of 24.31
+and ammonium has 16.46.\textsuperscript{6} The difference is 45 kJ/mol,
+and the calculation gives 70 kJ/mol, which is 25 kJ/mol too much. Water
+points the same way. There, ammonium and hydrogen cyanide are about
+equally strong acids, so moving the proton from one to the other should
+cost almost nothing, and the calculation gives +22 kJ/mol at a
+dielectric constant of 78. The values for ammonia in Tables S18 and S19
+are therefore too high, and the lead of the chains over ammonia is too
+large.
+
+DBU and the chains are both large ions, so their comparison should be
+better. DBU holds the proton more tightly than the 5- and 7-carbon
+chains, by about 14 kJ/mol in both cases. Counted from the measured
+value of DBU, the charged chains would have p\emph{K}\textsubscript{a}
+values of 21.8 and 21.9 in acetonitrile. Zero-point energies are not
+included. An error of two or three units would not be surprising.
+
 \needspace{12\baselineskip}
 
 \hypertarget{comparison-with-the-storm}{%
-\section{13. Comparison with the
+\section{14. Comparison with the
 storm}\label{comparison-with-the-storm}}
 
 The paper compares the solid with the storm in a model without
@@ -1180,7 +1392,7 @@ smallest average gap from 400 to 650 nm.
 
 \needspace{14.1\baselineskip}
 
-\textbf{Table S16. Smallest gap between each haze and the storm}
+\textbf{Table S20. Smallest gap between each haze and the storm}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5359}}
@@ -1214,9 +1426,9 @@ molecules have their bands with vibration at 300 K.}
 \needspace{17.0\baselineskip}
 
 \hypertarget{shapes-and-energies}{%
-\section{14. Shapes and energies}\label{shapes-and-energies}}
+\section{15. Shapes and energies}\label{shapes-and-energies}}
 
-\textbf{Table S17. Contents of the file red\_spot\_shapes.xyz}
+\textbf{Table S21. Contents of the file red\_spot\_shapes.xyz}
 
 \begin{longtable}[]{@{}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0417}}
@@ -1431,16 +1643,75 @@ CAM-B3LYP/def2-TZVP(-f) & −572.613559 & -- \\
 63 & Charged chain, 7 C &
 C\textsubscript{7}H\textsubscript{11}N\textsubscript{2}\textsuperscript{+}
 & CAM-B3LYP/def2-TZVP(-f) & −382.550294 & -- \\
+64 & Short azo, top of the turn about N=N &
+C\textsubscript{6}H\textsubscript{10}N\textsubscript{2} & B3LYP/6-31G(d)
+& −344.034185 & -- \\
+65 & Short azo, top of the inversion &
+C\textsubscript{6}H\textsubscript{10}N\textsubscript{2} & B3LYP/6-31G(d)
+& −344.013371 & -- \\
+66 & Short azo, top of the ring closure &
+C\textsubscript{6}H\textsubscript{10}N\textsubscript{2} & B3LYP/6-31G(d)
+& −344.014167 & -- \\
+67 & Ring from the short azo compound &
+C\textsubscript{6}H\textsubscript{10}N\textsubscript{2} & B3LYP/6-31G(d)
+& −344.086078 & -- \\
+68 & Azobenzene, top of the turn about N=N &
+C\textsubscript{12}H\textsubscript{10}N\textsubscript{2} &
+B3LYP/6-31G(d) & −572.698353 & -- \\
+69 & Ammonia, with HCN, from molecules, gas &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.066039
+& -- \\
+70 & Ammonia, with HCN, from ions, gas &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.066028
+& -- \\
+71 & Ammonia, with HCN, from molecules, ε = 10 &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.077195
+& -- \\
+72 & Ammonia, with HCN, from ions, ε = 10 &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.070823
+& -- \\
+73 & Ammonia, with HCN, from molecules, ε = 40 &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.078591
+& -- \\
+74 & Ammonia, with HCN, from ions, ε = 40 &
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.076613
+& -- \\
+75 & Neutral chain, 5 C, with HCN, from molecules, gas &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.435018 & -- \\
+76 & Neutral chain, 5 C, with HCN, from ions, gas &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.435081 & -- \\
+77 & Neutral chain, 5 C, with HCN, from molecules, ε = 10 &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.455305 & -- \\
+78 & Neutral chain, 5 C, with HCN, from ions, ε = 10 &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.461917 & -- \\
+79 & Neutral chain, 5 C, with HCN, from molecules, ε = 40 &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.458133 & -- \\
+80 & Neutral chain, 5 C, with HCN, from ions, ε = 40 &
+C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
+B3LYP-D3/6-31+G(d) & −398.468644 & -- \\
+81 & DBU & C\textsubscript{9}H\textsubscript{16}N\textsubscript{2} &
+GFN2-xTB & −33.309727 & 1.9 \\
+82 & DBU with a proton &
+C\textsubscript{9}H\textsubscript{17}N\textsubscript{2}\textsuperscript{+}
+& GFN2-xTB & −33.448690 & 2.9 \\
 \end{longtable}
 
 \emph{Energies are in hartree. Largest force: largest component of the
 GFN2-xTB gradient, in units of 10\textsuperscript{−4} hartree/bohr,
 given where the shape was optimized with GFN2-xTB. All these are below
-2.5, which confirms that the shapes are optimized. For shapes from DFT,
+3.0, which confirms that the shapes are optimized. For shapes from DFT,
 the vibrations in Table S4 or in the ORCA output confirm a minimum,
 except for the last six members of the cis azo family and the tetrazine,
-for which vibrations were not calculated. In the tetrazine, only the
-ring and the C--C bond lengths were optimized.}
+for which vibrations were not calculated. For the shapes added for
+Tables S15 and S18, vibrations were calculated only at the top of the
+turn in the short azo compound. For the pairs with HCN, the energy is
+the one with def2-TZVPD, and ε is the dielectric constant. In the
+tetrazine, only the ring and the C--C bond lengths were optimized.}
 
 \hypertarget{references}{%
 \section{References}\label{references}}
@@ -1469,6 +1740,18 @@ ring and the C--C bond lengths were optimized.}
   Heger, D. The Absorption Spectrum of cis-Azobenzene. \emph{Photochem.
   Photobiol. Sci.} \textbf{2017}, \emph{16}, 1749--1756.
   \href{https://doi.org/10.1039/C7PP00314E}{10.1039/C7PP00314E}
+\item
+  Axelrod, S.; Shakhnovich, E.; Gómez-Bombarelli, R. Thermal Half-Lives
+  of Azobenzene Derivatives: Virtual Screening Based on Intersystem
+  Crossing Using a Machine Learning Potential. \emph{ACS Cent. Sci.}
+  \textbf{2023}, \emph{9}, 166--176.
+  \href{https://doi.org/10.1021/acscentsci.2c00897}{10.1021/acscentsci.2c00897}
+\item
+  Tshepelevitsh, S.; Kütt, A.; Lõkov, M.; Kaljurand, I.; Saame, J.;
+  Heering, A.; Plieger, P. G.; Vianello, R.; Leito, I. On the Basicity
+  of Organic Bases in Different Media. \emph{Eur. J. Org. Chem.}
+  \textbf{2019}, \emph{2019}, 6735--6748.
+  \href{https://doi.org/10.1002/ejoc.201900956}{10.1002/ejoc.201900956}
 \end{enumerate}
 
 \end{document}

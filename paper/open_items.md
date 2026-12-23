@@ -7,4 +7,4 @@ The draft is complete except for the places marked OPEN. Delete this section bef
 3. **A public repository with a DOI.** Put the DOI in the paper and in the Supporting Information.
 4. **Author’s parts.** People and funding to thank, competing interests, and what the author checked, for the AI statement.
 5. **Journal limits.** The author guidelines of ACS Earth and Space Chemistry could not be opened, so the abstract length, the graphic for the table of contents, and the place for the AI statement still have to be checked.
-6. **Two optional calculations.** The barrier for turning the cis azo compound back to trans, and proton transfer from hydrogen cyanide to a chain in a polar solid.
+6. **The two extra calculations are done** (December 23, 2026): the way back from the cis to the trans azo compound, and the proton from hydrogen cyanide to a chain. Both were made on single molecules or pairs, not in a real solid. Axelrod et al. 2023, the source of the measured azobenzene barrier, quotes it from earlier work that has not been read.

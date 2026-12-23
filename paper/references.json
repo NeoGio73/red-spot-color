@@ -394,5 +394,50 @@
 "148",
 "034104",
 "10.1063/1.5010895"
+],
+"axelrod2023": [
+"Axelrod, S.; Shakhnovich, E.; Gómez-Bombarelli, R.",
+"Thermal Half-Lives of Azobenzene Derivatives: Virtual Screening Based on Intersystem Crossing Using a Machine Learning Potential",
+"ACS Cent. Sci.",
+"2023",
+"9",
+"166–176",
+"10.1021/acscentsci.2c00897"
+],
+"grimme2011": [
+"Grimme, S.; Ehrlich, S.; Goerigk, L.",
+"Effect of the Damping Function in Dispersion Corrected Density Functional Theory",
+"J. Comput. Chem.",
+"2011",
+"32",
+"1456–1465",
+"10.1002/jcc.21759"
+],
+"cances1997": [
+"Cancès, E.; Mennucci, B.; Tomasi, J.",
+"A New Integral Equation Formalism for the Polarizable Continuum Model: Theoretical Background and Applications to Isotropic and Anisotropic Dielectrics",
+"J. Chem. Phys.",
+"1997",
+"107",
+"3032–3041",
+"10.1063/1.474659"
+],
+"rappoport2010": [
+"Rappoport, D.; Furche, F.",
+"Property-Optimized Gaussian Basis Sets for Molecular Response Calculations",
+"J. Chem. Phys.",
+"2010",
+"133",
+"134105",
+"10.1063/1.3484283"
+],
+"tshepelevitsh2019": [
+"Tshepelevitsh, S.; Kütt, A.; Lõkov, M.; Kaljurand, I.; Saame, J.; Heering, A.; Plieger, P. G.; Vianello, R.; Leito, I.",
+"On the Basicity of Organic Bases in Different Media",
+"Eur. J. Org. Chem.",
+"2019",
+"2019",
+"6735–6748",
+"10.1002/ejoc.201900956"
 ]
 }
