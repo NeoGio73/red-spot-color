@@ -18,7 +18,8 @@ set and ORCA's own treatment of vibration. Eight molecules, two runs each.
 
 Settings: CAM-B3LYP, def2-TZVP(-f), gas phase, 298 K, 8 cores, 3000 MB per core.
 The .spectrum files give absorption in L/(mol cm) against wavenumber in cm-1.
-These files were written for ORCA 6.1.1 and have not been run in ORCA yet.
+These files were written for ORCA 6.1.1. The first job (diazo) ran on Omen in
+7 min 18 s. All eight molecules may take one and a half to two days.
 
 What the cloud run gave, for comparison (6-31G(d) basis set, 300 K)
 
