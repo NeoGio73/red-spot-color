@@ -7,3 +7,9 @@ __pycache__/
 orca/RedSpot_ORCA/**/*.gbw
 orca/RedSpot_ORCA/**/*.tmp*
 orca/RedSpot_ORCA/**/*.densities*
+paper/tex/*
+!paper/tex/manuscript.tex
+!paper/tex/refs.bib
+paper/manuscript.docx
+paper/doc/
+!paper/manuscript.pdf

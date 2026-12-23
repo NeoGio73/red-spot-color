@@ -18,7 +18,7 @@ MW = {'DZ2': 82.11, 'AZ1': 110.16, 'AB': 182.22, 'AZ2': 162.24, 'Cy7': 123.18, '
 
 # ---------------------------------------------------------------- 1. screen of small molecules, each in one fixed shape
 def screen():
-    fam = {'Protonated N-capped chains': (('Cy5', 'Cy7', 'Cy9'), '#B2401F', 'o'), 'Neutral N-capped chains': (('V5', 'V7'), '#5B6B8C', 's'), 'Amino azines': (('DA1p', 'DA2p'), '#5B6B8C', '^'), 'Azo': (('AZ1', 'AZ2', 'AZ3'), '#5B6B8C', 'D'),
+    fam = {'Charged chains': (('Cy5', 'Cy7', 'Cy9'), '#B2401F', 'o'), 'Neutral chains': (('V5', 'V7'), '#5B6B8C', 's'), 'Amino azines': (('DA1p', 'DA2p'), '#5B6B8C', '^'), 'Azo': (('AZ1', 'AZ2', 'AZ3'), '#5B6B8C', 'D'),
            'Diazo': (('DZ1', 'DZ2'), '#5B6B8C', 'v'), 'Tetrazine': (('TZd',), '#5B6B8C', 'P'), 'HCN tetramer': (('DAMNz',), '#5B6B8C', 'X')}
     need, FL = SCR['need'], 3e-4; fig, ax = plt.subplots(figsize=(7.05, 3.9)); fig.subplots_adjust(left=.1, right=.70, top=.92, bottom=.13)
     ax.axvspan(450, 570, color='#DDE9DC', lw=0, zorder=0); ax.axhline(need, color='#6B6B6B', lw=.9, ls=(0, (5, 3)), zorder=1); ax.set_yscale('log')
@@ -36,7 +36,7 @@ def screen():
     for k, t in (('Cy5', '5 C'), ('Cy7', '7 C'), ('Cy9', '9 C')): ax.annotate(t, (BANDS[k][0][0], BANDS[k][0][1]/MW_SALT[k]), xytext=(0, 7), textcoords='offset points', ha='center', color='#B2401F')
     ax.text(292, need*1.2, 'Needed for 30 µg/cm² of haze', fontsize=7, color='#555555', va='bottom'); ax.text(510, 2.6e4, 'Blue-green and green', fontsize=7, color='#3F5F3D', ha='center', va='top')
     ax.set_xlim(200, 620); ax.set_ylim(1.2e-4, 3.5e4); ax.set_yticks([FL, 1e-2, 1, 1e2, 1e4]); ax.set_yticklabels(['~0', '0.01', '1', '100', '10k']); ax.minorticks_off()
-    ax.set_xlabel('Band position (nm)'); ax.set_ylabel('Absorption per gram, L/(g·cm)'); ax.set_title('Only protonated N-capped chains absorb blue-green or green light strongly'); ax.legend(loc='center left', bbox_to_anchor=(1.01, .5))
+    ax.set_xlabel('Band position (nm)'); ax.set_ylabel('Absorption per gram, L/(g·cm)'); ax.set_title('Only charged chains absorb blue-green or green light strongly'); ax.legend(loc='center left', bbox_to_anchor=(1.01, .5))
     fig.savefig(OUT+'green_absorber_screen.png'); plt.close(fig)
 
 # ---------------------------------------------------------------- 2. mixtures fitted to the lab film

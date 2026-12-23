@@ -1,0 +1,226 @@
+<!-- Single source of the manuscript. build.py turns it into the PDF and into the text of the shared doc. [@key] cites references.json; [OPEN: ...] marks a gap. -->
+
+## Abstract
+
+Ultraviolet light turns ammonia and acetylene into a red solid whose color resembles that of Jupiter's Great Red Spot. Its mass spectrum gives molecular formulas, which were assigned to azines, azo compounds and diazo compounds, but it does not show which molecules absorb the green light. I calculated the visible absorption of 14 small candidates and of two larger families, with vibration at 300 K included for the key members, and fitted the results to the published absorption of the solid. Azines alone do not reproduce it. The diazo compound tested and the short azo compound in its trans form absorb too weakly: the best fits would need more than the whole solid. The cis form of the same azo compound is about nine times stronger and would need roughly 10 to 20% of the solid, but it absorbs too little beyond 550 nm. The strongest candidates are positively charged chains of 5, 7 or 9 carbon atoms with a nitrogen at each end, the simplest cyanine dyes. A mixture of 22 of them reproduces the solid with about 1% of its mass. This is not an identification. A plain exponential curve fits almost as well, so the spectrum cannot select among mixtures. Nine peaks in the published mass spectrum fit chain formulas, but other compounds share those formulas. An acid and base test of the film would separate the charged chains from the azo compounds.
+
+**Keywords:** Jupiter, Great Red Spot, photochemistry, azo compounds, cyanine dyes, density functional theory, chromophore
+
+## Introduction
+
+The color of Jupiter's Great Red Spot has no agreed chemical explanation. The leading laboratory model is a red solid that Carlson and co-workers made by shining 214 nm light on ammonia and acetylene.[@carlson2016] The chemistry suits the storm: ammonia carried up from below meets acetylene that sunlight has made higher in the atmosphere. Models that use the measured optical constants of this solid reproduce the storm's visible spectrum,[@sromovsky2017; @baines2019] and similar models have been applied to the rest of the planet.[@sromovsky2017; @braude2020] The solid is not the only candidate. Irradiated ammonium hydrosulfide also takes on color,[@loeffler2016; @loeffler2018] and two recent studies place Jupiter's coloring material much deeper, near 1 to 2 bar.[@alexander2026; @irwin2026] Whether this solid colors the storm is still an open question.
+
+This paper asks a narrower question, about the solid itself: which molecules make it red? Carlson and co-workers measured high-resolution mass spectra of the part of the solid that dissolves in dichloromethane. They found families of formulas with two nitrogen atoms, C~2n~H~4n−2~N~2~, C~2n~H~4n~N~2~ and C~2n~H~4n+2~N~2~, repeating every two carbons, and assigned them to azines, azo compounds and diazo compounds. They also stated plainly that these data do not identify the molecules.[@carlson2016] A formula says how many atoms are present, not how they are connected, and color depends on the connections.
+
+The azines can be tested against old measurements. Blout and Fields recorded the spectra of azines with 8, 12, 16 and 20 carbon atoms.[@blout1948] The absorption moves toward the visible as the chain grows, but in solution even the 20-carbon azine peaks at 404 nm and is weak beyond 500 nm. The red solid still absorbs there. Something else in it must absorb green light, and that absorber makes the difference between yellow and red.
+
+Quantum-chemical calculations suit this problem, because they give the position and the strength of an absorption band for a molecule that nobody has isolated. Strength matters as much as position. A molecule that absorbs at the right wavelength, but weakly, would have to make up most of the solid, or more than all of it. I therefore asked three questions about each candidate. Does it absorb green light? How much of the solid would it have to be? Does its band have the right shape?
+
+The candidates are shown in Figure 1. They include the azo and diazo compounds that Carlson and co-workers proposed, the cis forms of the azo compounds, and one family that, to my knowledge, has not been proposed for this solid: short chains with a nitrogen at each end and one positive charge, H~2~N–(CH=CH)~n~–CH=NH~2~^+^, and their methylated relatives. These are the simplest cyanine dyes. The charge is shared between the two nitrogens, which evens out the single and double bonds and moves the absorption far toward the red for so small a molecule.[@kuhn1949] Measured dyes of this type have molar absorptivities of 65,000 to 350,000 L/(mol·cm), and each added C=C moves the band by about 100 nm.[@malhotra1960; @mustroph2022]
+
+The results do not identify the colored molecules in the solid. They rule out some single-compound explanations, show which mixtures could work and in what amounts, and point to measurements that could decide.
+
+![**Figure 1.** Molecules tested. The azine is a known product of ammonia and acetylene photochemistry.[@ferris1988; @keane2017] The other molecules are candidates for the absorber of green light. The charged 9-carbon chain, two amino azines, an amino azo compound, a dimethyl diazo compound, the neutral 7-carbon chain and the hydrogen cyanide tetramer were also calculated.](figures/structures.png)
+
+## Methods
+
+### Published data
+
+**Absorption of the red solid.** The imaginary part of the refractive index, *k*, was read from the vector curve in Figure 3 of the accepted manuscript of Carlson et al.[@carlson2016] It was converted to decadic absorption per gram, 4π*k*/(λρ ln 10), with an assumed density ρ of 1 g/cm³. No measured density is available, and every share of the solid given below scales with this value. The fits use 69 points from 400 to 740 nm. Carlson and co-workers note that the part of the extinction that does not depend on wavelength is hard to determine and may include scattering, so the fits below leave that part free.
+
+**Azines.** The spectra of the 8-, 12-, 16- and 20-carbon azines were traced from the 1948 figure.[@blout1948] The fits use the two longest. Their traces end at 473 nm (16 carbons) and 510 nm (20 carbons), and were continued to longer wavelengths as straight lines on a logarithmic scale. The 20-carbon azine is red-orange as a solid,[@blout1948] so packing may move its absorption further than a solution spectrum shows.
+
+**Mass spectrum.** Peak positions and heights were read from the vector curve in Figure 5 of the same manuscript, which covers *m/z* 100 to 200. The spectrum was recorded by direct analysis in real time (DART),[@cody2005] so a neutral molecule appears with one added proton. A charged chain appears at the mass of its own ion, which is the same mass as its neutral form plus a proton. The mass axis was calibrated with nine strong peaks of known C, H, N~2~ formula, which then scatter by 2.0 mDa. A peak was counted as a match when it lay within 4 mDa of the calculated mass.
+
+### Calculated spectra
+
+All molecules were treated in the gas phase with PySCF,[@sun2020] using density fitting.
+
+**Shapes.** The first screen used all-trans shapes from GFN2-xTB.[@bannwarth2019] The tetrazine ring was optimized separately, held flat, with B3LYP/6-31G(d).[@becke1993; @lee1988; @hariharan1973] The azo and diazo compounds and the plain charged chains were then optimized with B3LYP/6-31G(d) for the vibration calculations. The 22-chain family has GFN2-xTB shapes, and the cis azo family has B3LYP/6-31G(d) shapes. Coordinates are given in the Supporting Information.
+
+**Excitations.** Vertical excitations were calculated with CAM-B3LYP/6-31G(d).[@yanai2004] Neutral molecules were treated in the Tamm–Dancoff approximation,[@hirata1999] and charged chains with full time-dependent density functional theory (TD-DFT).
+
+**Correction for the charged chains.** TD-DFT is known to place cyanine bands at too high an energy.[@send2011; @leguennic2015] Three dyes of the same type, with dimethylamino groups and 3, 5 or 7 carbon atoms, have measured maxima of 312, 416 and 519 nm in dichloromethane.[@malhotra1960; @mustroph2022] The calculation puts them 0.844, 0.840 and 0.822 eV too high. The error is large but steady, so every charged chain was moved down by the average, 0.836 eV. When each dye was predicted from the other two, the errors were 1 to 4 nm. The correction assumes that chains with NH~2~ ends behave like those with N(CH~3~)~2~ ends, and it carries the effect of the solvent with it.
+
+**Vibration.** A molecule held still is a poor guide to the azo and diazo bands, because the lowest band of a symmetric trans azo compound is forbidden until the molecule vibrates. Harmonic vibrations were calculated with B3LYP/6-31G(d). From them, 48 to 128 shapes per molecule were drawn from the 300 K quantum (Wigner) distribution,[@wigner1932; @crespo2012] and the two lowest excitations were calculated for each shape. For all but the small diazo compound, displacements were applied along bond lengths, angles and torsions, so that large twists did not stretch the bonds. The band was summarized by its center, its full width at half maximum *w* (cm^−1^) and its average oscillator strength *f*, and drawn as a Gaussian with peak molar absorptivity ε = *f*/(4.60 × 10^−9^ *w*). The uncertainties given are standard errors, estimated by resampling the shapes 400 times. They do not include errors of the method.
+
+Widths were calculated directly for the plain 5-, 7- and 9-carbon chains and copied to other chains of the same length. Band positions and strengths of the chains are those of the molecules at rest, because the correction above was found for molecules at rest. For the cis azo family, the effect found for one member (12 nm toward the red, 0.0064 added to *f*, width 3,320 cm^−1^) was copied to the others.
+
+**Checks on azobenzene.** For trans-azobenzene, the calculated *f* is 0.0093 ± 0.0019, against 0.0082 from the measured band,[@ladanyi2017] and the band lies 0.10 eV too far toward the red. For cis-azobenzene, held still, *f* is 0.039 against 0.025 measured, and the band lies 0.08 eV too far toward the red. Corrected values for the cis azo compounds divide *f* by 1.56 and, where stated, move the band by 0.076 eV.
+
+### Fits to the red solid
+
+Each fit is a sum of the measured spectra of the 16- and 20-carbon azines, a term with constant *k* for the part of the extinction that does not depend on the molecules, and the candidate bands. No amount could be negative (non-negative least squares). The misfit is the root-mean-square difference from the measured curve, in L/(g·cm). For scale, the solid absorbs 5.1 L/(g·cm) at 400 nm, 2.0 at 500 nm and 1.0 at 600 nm.
+
+Molecules in a solid do not all have the same surroundings, which adds to the width of a band. Fits were made with three levels of this disorder: none, a standard deviation of 0.05 eV, and 0.10 eV. Six organic semiconductors have measured values of 0.035 to 0.060 eV,[@kaiser2021] so 0.05 eV is used in the main text. A film made by photolysis may be more disordered than these.
+
+### Independent check with ORCA
+
+Eight of the molecules are being recalculated with ORCA 6.1[@neese2025] and the larger def2-TZVP(-f) basis set, with ORCA's own treatment of vibration. [OPEN: results expected this week. Insert the method, a comparison table, and any change to the conclusions.]
+
+## Results and Discussion
+
+### Azines alone cannot make the red
+
+The best mixture of the two longest azines absorbs too much near 430 nm, too little between 470 and 530 nm, and too much again beyond 560 nm, where only the constant term is left to fill the gap. Its misfit is 0.321 L/(g·cm). At 470 nm it supplies 1.9 L/(g·cm), and the solid has 2.6 L/(g·cm).
+
+### Of 14 small molecules, only charged chains absorb green light strongly
+
+Table 1 and Figure 2 give the first screen, with each molecule held still. A useful scale is the absorption that a thin haze needs. If light crosses 30 µg/cm² of material twice, about 8.7 L/(g·cm) is enough to remove 70% of it. Most candidates absorb this strongly only in the ultraviolet. The charged chains do so in the visible: the 7-carbon chain at 471 nm and the 9-carbon chain at 575 nm, both above 1,000 L/(g·cm).
+
+The charge is essential. The neutral 7-carbon chain, which differs from the charged one by a single proton, absorbs at 279 nm and is colorless.
+
+**Table 1. First screen: calculated bands of 14 small molecules, each held in one shape**
+
+| Molecule | Formula | Strongest band (nm) | ε, L/(mol·cm) | Bands beyond 380 nm |
+|:--|:--|--:|--:|:--|
+| Amino azine, short | C~6~H~10~N~4~ | 269 | 125,000 | none |
+| Amino azine, long | C~10~H~14~N~4~ | 331 | 186,000 | none |
+| Azo, one C=C on each side | C~6~H~10~N~2~ | 246 | 92,000 | 433 nm, forbidden |
+| Azo, two C=C on each side | C~10~H~14~N~2~ | 322 | 164,000 | 463 nm, ε ≈ 1 |
+| Amino azo | C~4~H~8~N~4~ | 272 | 101,000 | none |
+| Diazo, dimethyl | C~3~H~6~N~2~ | 178 | 11,000 | 455 nm, forbidden |
+| Diazo, one C=C | C~4~H~6~N~2~ | 207 | 48,000 | 465 nm, ε ≈ 2 |
+| Dimethyltetrazine | C~4~H~6~N~4~ | 509 | 700 | 509 nm |
+| HCN tetramer | C~4~H~4~N~4~ | 237 | 32,000 | none |
+| Neutral chain, 5 C | C~5~H~8~N~2~ | 240 | 85,000 | none |
+| Neutral chain, 7 C | C~7~H~10~N~2~ | 279 | 116,000 | none |
+| Charged chain, 5 C | C~5~H~9~N~2~^+^ | 372 | 96,000 | none |
+| Charged chain, 7 C | C~7~H~11~N~2~^+^ | 471 | 174,000 | 471 nm |
+| Charged chain, 9 C | C~9~H~13~N~2~^+^ | 575 | 223,000 | 575 nm |
+
+*All trans, except the HCN tetramer. The charged chains include the 0.836 eV correction. ε is the peak value with an assumed width, because this step does not calculate widths.*
+
+![**Figure 2.** First screen. Absorption per gram against band position for the 14 molecules in Table 1 and for the measured azines. Open markers at the bottom are forbidden bands. The dashed line is the absorption needed to remove 70% of the light that crosses 30 µg/cm² of haze twice.](figures/green_absorber_screen.png)
+
+### Vibration strengthens the azo and diazo bands, but not enough for most of them
+
+The screen underrates the azo and diazo compounds, because it holds them still. Table 2 and Figure 3 show what vibration adds. The diazo compound has a band in the right place, at 502 nm, but it is so weak that the best fit asks for 376% of the solid. The trans form of the short azo compound needs 132%. A test that does not depend on the fit agrees. After the solid's flat long-wavelength level is subtracted, the pure diazo compound would absorb at most 34% as strongly as the solid at any wavelength from 400 to 600 nm, and the pure trans azo compound at most 67% as strongly.
+
+Errors in the calculation are unlikely to rescue the diazo compound. With its band twice as strong and moved by up to 0.15 eV in either direction, it would still need 102% of the solid or more. The trans azo compound is a closer call. Twice the calculated strength would bring it down to 66% of the solid, but the check on trans-azobenzene suggests an error much smaller than that. [OPEN: confirm both with ORCA]
+
+The longer azo compound, with two C=C on each side, is strong enough (28% of the solid). It has five double bonds, however, and the main families in the mass spectrum have three or fewer. Its protonated ion belongs at *m/z* 163.12, where the spectrum has a peak only 1.5% as high as the tallest one, and about two-thirds of that height is expected from the carbon-13 partner of the peak at *m/z* 162.
+
+**Table 2. Bands with vibration at 300 K, and the share of the solid in the best single-compound fit**
+
+| Molecule | Center (nm) | ε, L/(mol·cm) | Share of solid | Misfit, L/(g·cm) |
+|:--|--:|--:|--:|--:|
+| Diazo, one C=C | 502 | 21 ± 4 | 376% | 0.131 |
+| Short azo, trans | 426 | 180 ± 40 | 132% | 0.166 |
+| Short azo, cis | 454 | 1,550 ± 250 | 9% | 0.160 |
+| Short azo, cis, corrected | 442 to 454 | 990 | 15 to 21% | 0.160 to 0.190 |
+| Longer azo, trans | 429 | 1,190 ± 360 | 28% | 0.132 |
+| Charged chain, 7 C | 471 | 233,000 ± 19,000 | 0.05% | 0.227 |
+
+*Each fit also contains the two azines and the constant term. No disorder is included. A share above 100% is impossible. The charged chain includes the 0.836 eV correction.*
+
+![**Figure 3.** Absorption per gram of the azo and diazo compounds with vibration at 300 K, compared with the red solid (points, after its flat level at 720 to 740 nm is subtracted). Shaded bands show the uncertainty from the random choice of shapes. A compound can supply the color at a given wavelength only where its curve lies above the points.](figures/vibration_test.png)
+
+### The cis azo compound is strong enough but stops too soon
+
+Turning the short azo compound from trans to cis makes its visible band about nine times stronger. The trans form has a center of symmetry, which forbids the band. The cis form does not, so its band is allowed. Azobenzene shows the same effect on a smaller scale, with a cis band about three times as strong as the trans one.[@ladanyi2017]
+
+The cis form therefore needs only 9% of the solid, or 15 to 21% after correction for the errors found with cis-azobenzene. Its formula, C~6~H~10~N~2~, is one that Carlson and co-workers assigned, and the matching peak (*m/z* 111.09) is 18% as high as the tallest one. A mass spectrum cannot tell cis from trans. Ultraviolet light also converts trans azo compounds into cis ones,[@bandara2012] so the light that makes the solid could make this form as well.
+
+Two things count against it. Its fit is only fair (misfit 0.160 L/(g·cm)), because the solid still absorbs beyond 550 nm and this compound hardly does. It is also less stable than the trans form by 49 kJ/mol (B3LYP/6-31G(d) electronic energy), so it would have to survive in a film kept at room temperature. [OPEN: barrier to cis-to-trans conversion]
+
+### One charged chain is too narrow; a mixture is not
+
+A single 7-carbon chain cannot reproduce the solid. Vibration at 300 K gives its band a width of only 1,360 cm^−1^, much narrower than the smooth slope of the solid. The calculated widths of the 5-, 7- and 9-carbon chains are @@W5@@, @@W7@@ and @@W9@@ cm^−1^. For the measured dyes with 5 and 7 carbons, the calculated *f* and the measured peak absorptivity together imply widths of about 2,600 and 2,000 cm^−1^ in solution. The dyes are thus somewhat broader than the calculated chains, as expected when a solvent adds its own disorder, and they narrow with length in the same way.
+
+A photolysis product is unlikely to be one compound, so the next step was to fit families. The chain family has 22 members, with 5, 7 or 9 carbons along the chain, zero to two methyl groups on carbon or nitrogen, and up to three cis bonds. Their bands run from 372 to 617 nm. The azo family has seven cis compounds. Table 3 and Figure 4 give the results.
+
+**Table 3. Fits of mixtures to the red solid**
+
+| Candidates, always with azines | Share of solid | Misfit, no disorder | Misfit, 0.05 eV | Misfit, 0.10 eV |
+|:--|--:|--:|--:|--:|
+@@TABLE3@@
+
+*Misfits are in L/(g·cm). The share is for 0.05 eV of disorder. The exponential curve has three adjustable numbers.*
+
+![**Figure 4.** Fits of mixtures to the red solid. (a) Measured absorption and three fits, with 0.05 eV of disorder. (b) Misfit of each mixture for three levels of disorder: none (open circles), 0.05 eV (filled circles) and 0.10 eV (bars). The dashed line is the misfit of a plain exponential curve with no chemistry in it.](figures/mixture_test.png)
+
+Four results stand out.
+
+1. **Charged chains can reproduce the whole curve.** With all amounts free, the misfit is @@C22B@@ L/(g·cm) at 0.05 eV of disorder, and the chains are @@C22SHARE@@% of the solid. Even with no disorder, the misfit is only @@C22A@@ L/(g·cm).
+2. **The amounts fall with length.** The best fit has @@S5@@% of 5-carbon chains, @@S7@@% of 7-carbon chains and @@S9@@% of 9-carbon chains, by mass of the solid. A growing chain would be expected to behave this way.
+3. **Cis azo compounds cannot do it alone.** They are strong only when a C=C is attached to each side of the N=N. With conjugation on one side only, *f* is 6 to 15 times smaller. None absorbs enough beyond 550 nm.
+4. **The detail matters.** With one amount for each chain length, the fit is poor (@@C3B@@ L/(g·cm)). It becomes good only when the individual members can vary.
+
+### What the fits cannot show
+
+The red solid has a very smooth spectrum. A plain exponential curve, with three adjustable numbers and no chemistry in it, has a misfit of 0.019 L/(g·cm). The absorption halves every 58 nm. The 22-chain mixture does @@BETTER@@ than this, but it has 25 adjustable amounts. The good fit is therefore a statement about what is possible, and not evidence that the chains are present.
+
+The fit does not depend on one lucky set of molecules. Moving every chain band by 0.1 eV in either direction gives misfits of @@MOVE@@ L/(g·cm). When 15 of the 22 chains were drawn at random, @@R15@@% of 300 draws fitted to 0.03 L/(g·cm) or better. With 10 chains, @@R10@@% did.
+
+One limit does hold for every mixture tested. Any combination that fits to 0.03 L/(g·cm) contains at least @@MINCH@@% of charged chains. The share of cis azo compounds can be anywhere from zero to about @@MAXAZ@@%, or @@MAXAZC@@% if the azo bands are corrected as described above. Another compound could take the place of the chains, but it would also have to absorb beyond 550 nm.
+
+### The mass spectrum allows the chains but does not show them
+
+Nine peaks in the published spectrum lie within 4 mDa of the masses of methylated charged chains (Table 4, Figure 5). Two of them, at *m/z* 111 and 139, belong to a family that Carlson and co-workers assigned to other compounds. The other seven are small, from 1% to 7% of the tallest peak. Five of the seven have an even number of carbons and four or five double bonds or rings (in the neutral form), one or two more than the families assigned so far. The unmethylated 7-carbon chain is a poor match (5.4 mDa), the unmethylated 9-carbon chain is absent, and the unmethylated 5-carbon chain (*m/z* 97.08) lies below the range of the figure.
+
+**Table 4. Peaks in the published mass spectrum whose masses fit charged chains**
+
+| *m/z*, calculated | Ion | Error (mDa) | Height (% of tallest) | Fits this chain |
+|--:|:--|--:|--:|:--|
+@@TABLE4@@
+
+*Heights are not amounts. About 0.9% of the height at m/z 163 and 1.0% at m/z 193 is expected from carbon-13 partners of the peaks one unit lower.*
+
+![**Figure 5.** Tallest signal near each whole mass in the published mass spectrum of the red solid, replotted from Figure 5 of ref 1. Labels give *m/z* for the nine peaks whose masses fit methylated charged chains within 4 mDa. Two of these also belong to a family that Carlson et al. assigned.](figures/mass_spectrum.png)
+
+Three other explanations are at least as likely. First, isomers share these formulas. Tetramethylpyrazine, for example, is C~8~H~12~N~2~, the same as a methylated 7-carbon chain without its proton. Second, a DART source can remove hydrogen from a molecule as it ionizes it.[@sekimoto2014; @song2018] Each of these peaks lies two hydrogens below a larger peak, so some could be made in the instrument from compounds with fewer double bonds. Third, the 15 chains whose masses are present do not fit the absorption well by themselves (misfit @@SEEN@@ L/(g·cm) at 0.05 eV of disorder). The spectrum also covers only the part of the solid that dissolved in dichloromethane, and salts of small charged chains may not dissolve well in it.
+
+### Could the chains form and keep their charge?
+
+The usual synthesis of these dyes needs an aldehyde, and there is no oxygen in a mixture of ammonia and acetylene. The products suggest another route. In the mechanism that Keane proposed, ethanimine, CH~3~CH=NH, is made early, amines and hydrazine add to it with loss of ammonia, and hydrogen cyanide forms alongside.[@keane2017] If ethanimine also condensed with itself, three molecules that lose two of ammonia would give CH~3~–(CH=CH)~2~–CH=NH, and addition of hydrogen cyanide at its CH~3~ end would give the neutral 7-carbon chain. The atoms balance, but these two steps are my proposal and have not been tested. Methyl branches would give chains with an even number of carbons in total, which is the pattern in Table 4.
+
+The chain must also gain a proton, and it must keep it in the presence of ammonia. Keeping it should not be a problem. In the gas phase, the neutral 5- and 7-carbon chains take a proton from ammonium with an energy gain of 199 and 213 kJ/mol (B3LYP/def2-TZVP energies with GFN2-xTB zero-point corrections), because the charge is spread over the whole chain.
+
+Finding a proton is the harder part, because ammonia and acetylene supply no strong acid. Hydrogen cyanide is a known product,[@ferris1988; @keane2017] and it is acidic enough in the presence of ammonia: the two form solid ammonium cyanide on contact, even at the temperatures of interstellar ice.[@noble2013] The chains are much stronger bases than ammonia, so they should form cyanide salts as well. [OPEN: calculate this step in a polar solid]
+
+A cyanide salt would leave a mark in the infrared spectrum. Carlson and co-workers found a band at 2056 cm^−1^ and suggested that it may come from a diazo compound.[@carlson2016] A cyanide ion absorbs close by: at 2092 cm^−1^ in ammonium cyanide,[@noble2013] where hydrogen bonds hold it, and at 2053 cm^−1^ when it is nearly free, in solid neon.[@forney1992] A cyanide ion beside a large organic cation could fall between these limits. This is only a second reading of one band, but it can be tested, and it would explain why a diazo compound seems to be present although it could not supply the color.
+
+### What this means for the storm
+
+The conclusions above are about the laboratory solid. They carry over to the storm only as far as the solid is the right model for it. In a simple model, in which light crosses an absorbing haze twice above a white cloud, the measured solid follows the shape of the Cassini spectrum of the storm with an average gap of about 2 percentage points of reflectance from 400 to 650 nm. The longer trans azo compound is the closest single molecule, with a gap a little over 3 points. This model leaves out scattering, and published radiative-transfer work is the proper test.[@sromovsky2017; @baines2019]
+
+Two recent results call for caution. A microphysical model finds that the storm carries 20 to 40 µg/cm² of colored haze, while standard photochemistry would build up only about 0.1 µg/cm² of ammonia–acetylene product.[@anguiano2026] Two other studies place the coloring material in the main cloud, near 1 to 2 bar, and not in a thin layer on top. One of them includes the storm,[@alexander2026] and the other covers only the region near the equator.[@irwin2026] [OPEN: Alexander et al. has been read only as an abstract] A strong absorber eases the first problem only if it forms without the rest of the solid, and nothing here suggests that it does.
+
+### Tests that could decide
+
+**Acid and base.** This is the quickest test, and it needs only a film and a spectrometer. Base should remove the proton from a charged chain and bleach its color, and a weak acid should bring the color back. Azo compounds and azines should change much less. If the band at 2056 cm^−1^ belongs to cyanide, the acid should remove it as hydrogen cyanide. The amounts would be tiny, but the gas is very toxic, so this step belongs in a fume hood. Keane needed alkali in ethanol and then aqua regia to remove the brown solid from his cell,[@keane2017] so a mild base should leave the film in place.
+
+**Light and heat.** Cis azo compounds return to the trans form when they are warmed, and visible light can speed this up.[@bandara2012] Loss of absorption near 450 nm on gentle warming would point to them.
+
+**Mass spectrometry of the insoluble part.** Accurate masses with fragmentation, in a solvent that dissolves salts, would show whether the small peaks in Table 4 are chains, rings or fragments made in the instrument.
+
+**X-ray absorption at the nitrogen edge.** This could show which bonds nitrogen forms in the solid. A group at NASA Ames plans such measurements on Jupiter-like materials.[@sciamma2026]
+
+## Conclusions
+
+- Azines alone do not explain the color of the red ammonia–acetylene solid.
+- The diazo compound tested and the short trans azo compound absorb too weakly. Each would need more than the whole solid.
+- The short azo compound in its cis form is strong enough, at 10 to 20% of the solid, but it does not account for the absorption beyond 550 nm.
+- Mixtures of charged polymethine chains can account for the whole visible spectrum at about 1% of the solid. The spectrum is too smooth to prove that they are present, and the published mass spectrum allows them without showing them.
+- An acid and base test of the film would separate the two leading explanations.
+
+All of these statements rest on gas-phase calculations with a small basis set. [OPEN: update after the ORCA check]
+
+## Associated Content
+
+**Data availability.** The calculated shapes, vibrations and excitations, the digitized data, and the code for every fit and figure are at https://github.com/NeoGio73/red-spot-color. [OPEN: the repository is private. Make it public and archive a version with a DOI before submission.]
+
+**Supporting Information.** [OPEN: to be assembled after the ORCA check. Coordinates and energies of all molecules, Table S1 with the 22 chains and seven cis azo compounds, and all fitted amounts.]
+
+## Author Information
+
+**Corresponding author.** John Picione, Department of Biological and Physical Sciences, Daytona State College, Daytona Beach, Florida 32114, United States. Email: john_picione@daytonastate.edu. ORCID: 0009-0007-9182-9664.
+
+**Notes.** The author declares no competing financial interest. [OPEN: confirm]
+
+## Acknowledgments
+
+[OPEN: people and funding]
+
+**Use of AI.** Claude (Anthropic), an AI system, was used in December 2026 to propose candidate molecules, write and run the calculation and analysis code, search the literature, and draft this text, at the direction of the author. [OPEN: list the model versions, and say what the author checked.] The author takes full responsibility for the content.
