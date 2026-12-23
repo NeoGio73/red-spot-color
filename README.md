@@ -21,7 +21,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 - No single candidate explains the red.
 - Azines alone cannot reproduce the solid (misfit 0.321 L/(g·cm)).
 - Three charged chains, with 5, 7 and 9 carbons, fit well (misfit 0.037 L/(g·cm)) only if their bands are about three times wider than vibration makes them. A mixture of related chains removes that problem, as the next table shows.
-- The ± values cover the random choice of vibrating shapes, not errors in the method. Measured azobenzene bands show how large those errors are. For trans-azobenzene, the calculated strength (0.0093 ± 0.0019) agrees with 0.0084 from measurement, and the band is 0.15 eV too far toward the red. For cis-azobenzene, the calculated strength is 1.43 times the measured one, and the band is 0.23 eV too far toward the red. `calculations/azobenzene.py` makes the comparison.
+- The ± values cover the random choice of vibrating shapes, not errors in the method. Measured azobenzene bands show how large those errors are. For trans-azobenzene, the calculated strength (0.0093 ± 0.0018) agrees with 0.0084 from measurement, and the band is 0.15 eV too far toward the red. For cis-azobenzene, the calculated strength is 1.43 times the measured one, and the band is 0.23 eV too far toward the red. `calculations/azobenzene.py` makes the comparison.
 
 **Independent check with ORCA.** Eight molecules were recalculated with ORCA 6.1.1 and a larger basis set, def2-TZVP(-f), in December 2026. The conclusions did not change.
 
@@ -35,7 +35,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 
 - The shares in this table are before any correction from azobenzene.
 - For the 7-carbon charged chain, the two programs agree within 0.01 eV in energy and 3% in strength when both use the same approximation.
-- ORCA's band shapes for the azo compounds were not used. The mean energy of a band should lie close to the excitation energy at rest, and these lie 0.12 to 0.43 eV below it. `calculations/orca_check/orca_check.py` shows the test. The cause has not been found.
+- ORCA's band shapes for the azo compounds were not used. With them, the short trans azo compound would need 25% of the solid instead of more than 100%, so this choice matters. The mean energy of a band should lie close to the excitation energy at rest, and these lie 0.12 to 0.43 eV below it. `calculations/orca_check/orca_check.py` shows the test. The cause has not been found.
 
 **Mixtures.** Families of related molecules were fitted together, always with azines. Each band has its width from vibration plus 0.05 eV of disorder. Measured values for six organic semiconductors are 0.035 to 0.060 eV (Kaiser et al., 2021).
 
@@ -47,7 +47,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 | 22 charged chains, any amounts | 0.8% | 0.015 |
 | A plain exponential curve, with no chemistry in it | none | 0.019 |
 
-- Related charged chains can reproduce the solid without unusually wide bands. Vibration alone gives widths of 2,190, 1,360 and 1,270 cm⁻¹ for chains of 5, 7 and 9 carbons.
+- Related charged chains can reproduce the shape of the solid's spectrum without unusually wide bands. Every fit also has a nearly gray background term, which supplies about half of the absorption at 500 nm. The chains explain the color above it, not the background itself. Vibration alone gives widths of 2,190, 1,360 and 1,270 cm⁻¹ for chains of 5, 7 and 9 carbons.
 - Cis azo compounds cannot do it alone, because none of them absorbs enough beyond 550 nm.
 - **A good fit is not proof.** The solid's curve is so smooth that an exponential fits it about as well, and the best mixture has 25 adjustable amounts.
 
@@ -57,9 +57,9 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 
 | Folder | Contents |
 | --- | --- |
-| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of nine molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. `azobenzene.py`: calculated bands against measured ones. `orca_check/`: the comparison with ORCA. |
+| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of nine molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. `azobenzene.py`: calculated bands against measured ones. `orca_check/`: the comparison with ORCA. `si_figures.py`: the figures of the Supporting Information. `storm_model.py`: the comparison with the storm. `shapes.json`: all shapes with their energies. |
 | `figures/` | The figures. |
-| `paper/` | The manuscript draft. `manuscript.md` is the text, and `build.py` fills in the numbers and makes the PDF. |
+| `paper/` | The manuscript draft. `manuscript.md` is the text, and `build.py` fills in the numbers and makes the PDF. `si.md` and `build_si.py` do the same for the Supporting Information, and `red_spot_shapes.xyz` holds all 63 molecular shapes. |
 | `orca/` | Input files (`RedSpot_ORCA/`) and results (`results/`) of the independent check with ORCA. |
 | `record/` | `literature_check.md` says what has been published about the red molecules. `notebook.ipynb` holds every calculation in the order it was run, including attempts that were later replaced. It is a record and will not run from start to finish. |
 

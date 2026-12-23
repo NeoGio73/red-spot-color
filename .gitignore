@@ -13,3 +13,6 @@ paper/tex/*
 paper/manuscript.docx
 paper/doc/
 !paper/manuscript.pdf
+!paper/supporting_information.pdf
+!paper/tex/si.tex
+paper/supporting_information.docx
