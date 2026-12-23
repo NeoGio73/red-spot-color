@@ -241,7 +241,7 @@ The statements about color rest on gas-phase calculations. They hold with diffus
 
 **Data availability.** The calculated shapes, vibrations, and excitations, the digitized data, and the code for every fit and figure are at https://github.com/NeoGio73/red-spot-color. [OPEN: the repository is private. Make it public and archive a version with a DOI before submission.]
 
-**Supporting Information.** The following files are available free of charge. (PDF) Absorption of the red solid used in the fits; all excitations of the first screen; correction for the charged chains; bands from vibrating shapes; checks on azobenzene, on the method, and with ORCA; the 22 charged chains and the cis azo compounds; all fitted amounts; calibration of the mass spectrum; proton-transfer energies; comparison with the storm; energies of all shapes. (XYZ) Coordinates of the 63 molecular shapes.
+**Supporting Information.** The following files are available free of charge. (PDF) Absorption of the red solid used in the fits; all excitations of the first screen; correction for the charged chains; bands from vibrating shapes; checks on azobenzene, on the method, and with ORCA; the 22 charged chains and the cis azo compounds; all fitted amounts; calibration of the mass spectrum; the return of the cis azo compound; proton-transfer energies in the gas phase and in polar surroundings; comparison with the storm; energies of all shapes. (XYZ) Coordinates of the 82 molecular shapes.
 
 ## Author Information
 

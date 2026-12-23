@@ -54,7 +54,7 @@ num = {k: i+1 for i, k in enumerate(order)}; assert not set(REF)-set(order), set
 url = lambda k: REF[k][6] if REF[k][6].startswith('http') else 'https://doi.org/'+REF[k][6].replace('(', '%28').replace(')', '%29'); chem = lambda t: t.replace("'", '’').replace('NH4SH', 'NH~4~SH').replace('NH3', 'NH~3~').replace('HCN+, HNC+, and CN−', 'HCN^+^, HNC^+^, and CN^−^')
 parts = re.split(r'\n(?=## )', '\n'+s.strip()); parts = [p.strip() for p in parts if p.strip()]; name = lambda p: re.match(r'## (.+)', p)[1]
 # ---------------------------------------------------------------- text for the shared doc: citations become links, sub- and superscripts become Unicode
-SUB, SUP = str.maketrans('0123456789+−n', '₀₁₂₃₄₅₆₇₈₉₊₋ₙ'), str.maketrans('0123456789+−', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')
+SUB, SUP = str.maketrans('0123456789+−na', '₀₁₂₃₄₅₆₇₈₉₊₋ₙₐ'), str.maketrans('0123456789+−', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')
 def uni(t): t = re.sub(r'~([^~\s]+)~', lambda m: m[1].translate(SUB), t); return re.sub(r'\^([^\^\s]+)\^', lambda m: m[1].translate(SUP), t)
 def doc(p):
     p = re.sub(r'!\[(.*?)\]\(figures/\S+\)', r'\1', p, flags=re.S)                          # the shared doc gets the captions; the pictures are uploaded there by hand
