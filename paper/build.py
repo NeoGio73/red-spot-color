@@ -44,12 +44,14 @@ V.update(BROT=f'{B_["rot_bs"]["dE"]:.0f}', BAB=f'{B_["abrot_bs"]["dE"]:.0f}', BH
 en_ = PT['energies']; pa_ = lambda b, i: Q.HARTREE*(en_[f'single {i} 40']-en_[f'single {b} 40']); U_ = 8.314462618e-3*298.15*np.log(10); over = pa_('NH3', 'NH4')-pa_('DBU', 'DBUH')-(24.31-16.46)*U_; gap = [pa_(n, c)-pa_('DBU', 'DBUH') for n, c in (('V5', 'Cy5'), ('V7', 'Cy7'))]            # U_: kJ/mol for one unit of pKa at 298 K; 24.31 and 16.46: measured pKa of protonated DBU and ammonium in acetonitrile
 V.update(DBUOVER=f'{over:.0f}', GCOR=f'{five(-io["V5", 40.]["against"]-over)}', DBUC=f'{gap[0]:.0f}', CHPK=f'{24.31-np.mean(gap)/U_:.0f}'); assert f'{gap[0]:.0f}' == f'{gap[1]:.0f}'
 print({k: V[k] for k in ('BROT', 'BAB', 'BH', 'BDIF', 'P10C', 'P40C', 'P10N', 'P40N', 'G5', 'G7', 'DBUOVER', 'GCOR', 'DBUC', 'CHPK')}, B_['half'])
+V['EQUIV'] = f'{.1/(R["chain family, any amounts, "+T5][1][2:].sum()/100):.0f}'                                    # micrograms of the solid whose color equals 0.1 micrograms of chains
 print('ranges:', {k: V[k] for k in ('CSH', 'C1', 'O1', 'C2NM', 'O2CNM', 'C2MF', 'O2CMF', 'ABCR', 'ABCE', 'ABCF', 'ABCFS', 'SHC', 'MAXAZC', 'MCR', 'CISR', 'O2SH', 'O2MF', 'FAM8', 'MINCH8', 'MINCH')}, 'every:', [round(e, 1) for e in every])
 s = open(H+'/manuscript.md').read(); s = re.sub(r'<!--.*?-->\s*', '', s, flags=re.S).replace("'", '’')
 for k, v in V.items(): s = s.replace(f'@@{k}@@', v)
-assert '@@' not in s, re.findall(r'@@\w+@@', s)
 REF = json.load(open(H+'/references.json')); order = []
 for g in re.findall(r'\[((?:@\w+(?:; )?)+)\]', s): order += [k for k in re.findall(r'@(\w+)', g) if k not in order]
+for t, k in (('NALEX', 'alexander2026'), ('NANG', 'anguiano2023')): s = s.replace(f'@@{t}@@', str(order.index(k)+1))      # "Figure 23 of ref 10"
+assert '@@' not in s, re.findall(r'@@\w+@@', s)
 num = {k: i+1 for i, k in enumerate(order)}; assert not set(REF)-set(order), set(REF)-set(order)
 url = lambda k: REF[k][6] if REF[k][6].startswith('http') else 'https://doi.org/'+REF[k][6].replace('(', '%28').replace(')', '%29'); chem = lambda t: t.replace("'", '’').replace('NH4SH', 'NH~4~SH').replace('NH3', 'NH~3~').replace('HCN+, HNC+, and CN−', 'HCN^+^, HNC^+^, and CN^−^')
 parts = re.split(r'\n(?=## )', '\n'+s.strip()); parts = [p.strip() for p in parts if p.strip()]; name = lambda p: re.match(r'## (.+)', p)[1]
