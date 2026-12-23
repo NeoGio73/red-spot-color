@@ -95,7 +95,7 @@
 "J. Chem. Soc.",
 "1960",
 "",
-"3812",
+"3812–3822",
 "10.1039/jr9600003812"
 ],
 "mustroph2022": [
@@ -214,15 +214,6 @@
 "131",
 "1237",
 "10.1007/s00214-012-1237-4"
-],
-"ladanyi2017": [
-"Ladányi, V.; Dvořák, P.; Al Anshori, J.; Vetráková, Ľ.; Wirz, J.; Heger, D.",
-"Azobenzene Photoisomerization Quantum Yields in Methanol Redetermined",
-"Photochem. Photobiol. Sci.",
-"2017",
-"16",
-"1757–1761",
-"10.1039/C7PP00315C"
 ],
 "kaiser2021": [
 "Kaiser, C.; Sandberg, O. J.; Zarrabi, N.; Li, W.; Meredith, P.; Armin, A.",
@@ -367,5 +358,23 @@
 "258",
 "181–191",
 "10.1016/j.icarus.2015.06.015"
+],
+"vetrakova2017": [
+"Vetráková, Ľ.; Ladányi, V.; Al Anshori, J.; Dvořák, P.; Wirz, J.; Heger, D.",
+"The Absorption Spectrum of cis-Azobenzene",
+"Photochem. Photobiol. Sci.",
+"2017",
+"16",
+"1749–1756",
+"10.1039/C7PP00314E"
+],
+"carlson2012": [
+"Carlson, R. W.; Baines, K. H.; Anderson, M. S.; Filacchione, G.",
+"Chromophores from Photolyzed Ammonia Reacting with Acetylene: Application to Jupiter's Great Red Spot",
+"AAS/Division for Planetary Sciences Meeting Abstracts",
+"2012",
+"",
+"Vol. 44, abstract 205.01",
+"https://ui.adsabs.harvard.edu/abs/2012DPS....4420501C"
 ]
 }

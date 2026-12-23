@@ -43,7 +43,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 
 | Folder | Contents |
 | --- | --- |
-| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of eight molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. |
+| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of eight molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. |
 | `figures/` | The figures. |
 | `paper/` | The manuscript draft. `manuscript.md` is the text, and `build.py` fills in the numbers and makes the PDF. |
 | `orca/` | Input files for an independent check in ORCA with a larger basis set. Eight molecules. The first run started on December 22, 2026. Start with `RedSpot_ORCA/START_HERE.txt`. |

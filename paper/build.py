@@ -15,14 +15,14 @@ def chain(t): n, m = re.match(r'(\d)-C chain(?: \+ (\d?) ?CH2)?', t).groups(); m
 table4 = '\n'.join(f'| {r["calc"]:.3f} | {ion(r["ion"])} | {r["error"]:+.1f} | {r["height"]:.1f} | {chain(r["what"])} |'.replace('-', '−') for r in sorted(rows, key=lambda r: r['calc']) if abs(r['error']) <= 4)
 L = MORE['lengths', T5]; mv = [MORE['moved', T5, d] for d in (-.1, .1)]; c22 = [R[f'chain family, any amounts, {t}'][2] for t in (T0, T5, T1)]; W = X.VIB_CHAIN; r10 = lambda v: f'{round(v, -1):,.0f}'
 V = dict(TABLE3=table3, TABLE4=table4, W5=r10(W[5]), W7=r10(W[7]), W9=r10(W[9]), C22A=f3(c22[0]), C22B=f3(c22[1]), C22SHARE=f'{R["chain family, any amounts, "+T5][1][2:].sum():.1f}', C3B=f3(R['chain family, one amount per length, '+T5][2]), S5=f'{L[0]:.2f}', S7=f'{L[1]:.2f}', S9=f'{L[2]:.2f}',
-    MOVE=f'{f3(min(mv))} and {f3(max(mv))}', R15=f'{MORE["random", T5, 15]:.0f}', R10=f'{MORE["random", T5, 10]:.0f}', MINCH=f'{min(v["chains"][0] for v in RNG.values()):.2f}', MAXAZ=f'{RNG[T5]["azo"][1]:.0f}', MAXAZC=f'{RNG[T5+", azo corrected"]["azo"][1]:.0f}', SEEN=f3(MORE['seen', T5]), BETTER='slightly better' if c22[1] < SMOOTH else 'no better')
+    MOVE=f'{f3(min(mv))} and {f3(max(mv))}', R15=f'{MORE["random", T5, 15]:.0f}', R10=f'{MORE["random", T5, 10]:.0f}', MINCH=f'{min(v["chains"][0] for v in RNG.values()):.2f}', MAXAZ=f'{RNG[T5]["azo"][1]:.0f}', MAXAZC=f'{RNG[T5+", azo corrected"]["azo"][1]:.0f}', SEEN=f3(MORE['seen', T5]), BOTH=f3(R[f'both families, any amounts, {T5}'][2]), BETTER='slightly better' if c22[1] < SMOOTH else 'no better')
 s = open(H+'/manuscript.md').read(); s = re.sub(r'<!--.*?-->\s*', '', s, flags=re.S).replace("'", '’')
 for k, v in V.items(): s = s.replace(f'@@{k}@@', v)
 assert '@@' not in s, re.findall(r'@@\w+@@', s)
 REF = json.load(open(H+'/references.json')); order = []
 for g in re.findall(r'\[((?:@\w+(?:; )?)+)\]', s): order += [k for k in re.findall(r'@(\w+)', g) if k not in order]
 num = {k: i+1 for i, k in enumerate(order)}; assert not set(REF)-set(order), set(REF)-set(order)
-url = lambda k: 'https://doi.org/'+REF[k][6].replace('(', '%28').replace(')', '%29'); chem = lambda t: t.replace("'", '’').replace('NH4SH', 'NH~4~SH').replace('NH3', 'NH~3~').replace('HCN+, HNC+, and CN−', 'HCN^+^, HNC^+^, and CN^−^')
+url = lambda k: REF[k][6] if REF[k][6].startswith('http') else 'https://doi.org/'+REF[k][6].replace('(', '%28').replace(')', '%29'); chem = lambda t: t.replace("'", '’').replace('NH4SH', 'NH~4~SH').replace('NH3', 'NH~3~').replace('HCN+, HNC+, and CN−', 'HCN^+^, HNC^+^, and CN^−^')
 parts = re.split(r'\n(?=## )', '\n'+s.strip()); parts = [p.strip() for p in parts if p.strip()]; name = lambda p: re.match(r'## (.+)', p)[1]
 # ---------------------------------------------------------------- text for the shared doc: citations become links, sub- and superscripts become Unicode
 SUB, SUP = str.maketrans('0123456789+−n', '₀₁₂₃₄₅₆₇₈₉₊₋ₙ'), str.maketrans('0123456789+−', '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻')
@@ -38,7 +38,7 @@ for i, p in enumerate(parts): open(f'{H}/doc/{i+1:02d}_{re.sub("[^a-z]+", "_", n
 open(f'{H}/doc/{len(parts)+1:02d}_references.md', 'w').write('## References\n\n'+uni(chem('\n'.join(reflist)))+'\n')
 # the same text as a Word file with the pictures in place, which the shared doc can import
 TITLE = "Which Molecules Could Redden Jupiter's Great Red Spot? A Computational Test of Azines, Azo Compounds, and Charged Polymethine Chains"
-word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 1, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
+word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 2, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
 subprocess.run(['pandoc', '-f', 'markdown-smart-implicit_figures-citations', '-o', H+'/manuscript.docx'], input=word, text=True, check=True)
 # ---------------------------------------------------------------- the PDF in the journal's layout
 def tex(t): return subprocess.run(['pandoc', '-f', 'markdown-smart-citations+superscript+subscript-implicit_figures', '-t', 'latex', '--shift-heading-level-by=-1', '--wrap=none'], input=t, capture_output=True, text=True, check=True).stdout
@@ -54,7 +54,7 @@ def body(p):
 B = lambda t: tex(chem(t)).strip(); bib = []
 for k in order:
     a_, t_, j_, y_, v_, p_, d_ = REF[k]; A = [x.strip() for x in a_.split(';')]; A = ['{et al.}' if x == 'et al.' else x for x in A]; std = bool(v_) or k in ('malhotra1960',)
-    bib.append('@%s{%s,\nauthor={%s},\ntitle={{%s}},\n%s,\nyear={%s}%s}' % ('article' if std else 'misc', k, ' and '.join(A).replace('Ľ', r'{\v{L}}'), B(t_), f'journal={{{j_}}}, volume={{{v_}}}, pages={{{p_.replace("–", "--")}}}' if std else f'howpublished={{{j_}, {p_}}}', y_, ', doi={%s}' % d_ if std else ', note={DOI: %s}' % d_))
+    bib.append('@%s{%s,\nauthor={%s},\ntitle={{%s}},\n%s,\nyear={%s}%s}' % ('article' if std else 'misc', k, ' and '.join(A).replace('Ľ', r'{\v{L}}'), B(t_), f'journal={{{j_}}}, volume={{{v_}}}, pages={{{p_.replace("–", "--")}}}' if std else f'howpublished={{{j_}, {p_}}}', y_, ', doi={%s}' % d_ if std else (', note={\\url{%s}}' if d_.startswith('http') else ', note={DOI: %s}') % d_))
 sec = {name(p): p for p in parts}; abst, kw = sec['Abstract'].split('**Keywords:**'); ab = body(abst.replace('## Abstract', '')); main = [n for n in map(name, parts) if n not in ('Abstract', 'Associated Content', 'Author Information', 'Acknowledgments')]; back = ['Associated Content', 'Author Information', 'Acknowledgments']
 uc = {'−': r'\ensuremath{-}', '×': r'\ensuremath{\times}', '·': r'\ensuremath{\cdot}', '≈': r'\ensuremath{\approx}', 'π': r'\ensuremath{\pi}', 'λ': r'\ensuremath{\lambda}', 'ρ': r'\ensuremath{\rho}', 'ε': r'\ensuremath{\varepsilon}', 'µ': r'\textmu{}', '²': r'\textsuperscript{2}', '³': r'\textsuperscript{3}', '±': r'\ensuremath{\pm}', '≡': r'\ensuremath{\equiv}'}
 t = r'''\documentclass[journal=aesccq,manuscript=article,layout=twocolumn]{achemso}
