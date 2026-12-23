@@ -121,7 +121,7 @@ draft = lambda t, tex: re.sub(r'\[OPEN:?(.*?)\](?!\()', lambda m: ('\\textcolor{
 n = [0]
 def head(m): n[0] += 1; return f'# {n[0]}. {m[1]}'
 body = re.sub(r'^# (.+)$', head, s, flags=re.M)
-w = HEAD+'*Draft 2, December 23, 2026*\n\n'+draft(body, False)+'\n\n'+refs; w = re.sub(r'!\[(.*?)\]\(figures/(\S+?)\)', lambda m: f'![]({H}/../figures/{m[2]}){{width=6.3in}}\n\n{m[1]}', w, flags=re.S); w = w.replace('\n# ', '\n## ')
+w = HEAD+'*Draft 3, December 23, 2026*\n\n'+draft(body, False)+'\n\n'+refs; w = re.sub(r'!\[(.*?)\]\(figures/(\S+?)\)', lambda m: f'![]({H}/../figures/{m[2]}){{width=6.3in}}\n\n{m[1]}', w, flags=re.S); w = w.replace('\n# ', '\n## ')
 subprocess.run(['pandoc', '-f', 'markdown-smart-implicit_figures', '-o', H+'/supporting_information.docx'], input=w, text=True, check=True)
 t = draft(body, True); rowsof = lambda q: q.count('\n'); size = lambda q: min(5.5+.86*rowsof(q), 38) if rowsof(q) < 40 else 14
 t = re.sub(r'\n(# [^\n]+\n\n)?(\*\*Table S\d+\.[^\n]*\*\*)\n\n((?:\|.*\n)+)', lambda m: '\n\\needspace{%.1f\\baselineskip}\n\n%s%s\n\n%s' % (size(m[3])+(3 if m[1] else 0), m[1] or '', m[2], m[3]), t)

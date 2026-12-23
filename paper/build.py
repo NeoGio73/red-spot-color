@@ -69,7 +69,7 @@ for i, p in enumerate(parts): open(f'{H}/doc/{i+1:02d}_{re.sub("[^a-z]+", "_", n
 open(f'{H}/doc/{len(parts)+1:02d}_references.md', 'w').write('## References\n\n'+uni(chem('\n'.join(reflist)))+'\n')
 # the same text as a Word file with the pictures in place, which the shared doc can import
 TITLE = "Which Molecules Could Redden Jupiter's Great Red Spot? A Computational Test of Azines, Azo Compounds, and Charged Polymethine Chains"
-word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 6, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
+word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 7, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
 subprocess.run(['pandoc', '-f', 'markdown-smart-implicit_figures-citations', '-o', H+'/manuscript.docx'], input=word, text=True, check=True)
 # ---------------------------------------------------------------- the PDF in the journal's layout
 def tex(t): return subprocess.run(['pandoc', '-f', 'markdown-smart-citations+superscript+subscript-implicit_figures', '-t', 'latex', '--shift-heading-level-by=-1', '--wrap=none'], input=t, capture_output=True, text=True, check=True).stdout
@@ -85,13 +85,13 @@ def body(p):
 B = lambda t: tex(chem(t)).strip(); bib = []
 for k in order:
     a_, t_, j_, y_, v_, p_, d_ = REF[k]; A = [x.strip() for x in a_.split(';')]; A = ['{et al.}' if x == 'et al.' else x for x in A]; std = bool(v_) or k in ('malhotra1960',)
-    bib.append('@%s{%s,\nauthor={%s},\ntitle={{%s}},\n%s,\nyear={%s}%s}' % ('article' if std else 'misc', k, ' and '.join(A).replace('Ľ', r'{\v{L}}'), B(t_), f'journal={{{j_}}}, volume={{{v_}}}, pages={{{p_.replace("–", "--")}}}' if std else f'howpublished={{{j_}, {p_}}}', y_, ', doi={%s}' % d_ if std else (', note={\\url{%s}}' if d_.startswith('http') else ', note={DOI: %s}') % d_))
+    bib.append('@%s{%s,\nauthor={%s},\ntitle={{%s}},\n%s,\nyear={%s}%s}' % ('article' if std else 'misc', k, ' and '.join(A).replace('Ľ', r'{\Lcaron}'), B(t_), f'journal={{{j_}}}, volume={{{v_}}}, pages={{{p_.replace("–", "--")}}}' if std else f'howpublished={{{j_}, {p_}}}', y_, ', doi={%s}' % d_ if std else (', note={\\url{%s}}' if d_.startswith('http') else ', note={DOI: %s}') % d_))
 sec = {name(p): p for p in parts}; abst, kw = sec['Abstract'].split('**Keywords:**'); ab = body(abst.replace('## Abstract', '')); main = [n for n in map(name, parts) if n not in ('Abstract', 'Associated Content', 'Author Information', 'Acknowledgments')]; back = ['Associated Content', 'Author Information', 'Acknowledgments']
 uc = {'−': r'\ensuremath{-}', '×': r'\ensuremath{\times}', '·': r'\ensuremath{\cdot}', '≈': r'\ensuremath{\approx}', 'π': r'\ensuremath{\pi}', 'λ': r'\ensuremath{\lambda}', 'ρ': r'\ensuremath{\rho}', 'ε': r'\ensuremath{\varepsilon}', 'µ': r'\textmu{}', '²': r'\textsuperscript{2}', '³': r'\textsuperscript{3}', '±': r'\ensuremath{\pm}', '≡': r'\ensuremath{\equiv}'}
 t = r'''\documentclass[journal=aesccq,manuscript=article,layout=twocolumn]{achemso}
 \usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{mathptmx}\usepackage[scaled=.9]{helvet}\usepackage{newunicodechar,booktabs,graphicx,xcolor,textcomp,microtype,enumitem}
 '''+''.join(f'\\newunicodechar{{{k}}}{{{v}}}' for k, v in uc.items())+r'''
-\newcommand{\open}[1]{\textcolor[HTML]{B2401F}{\textbf{[#1]}}}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}\setlist{leftmargin=1.3em}
+\newcommand{\Lcaron}{L\kern-.2em'}\newcommand{\open}[1]{\textcolor[HTML]{B2401F}{\textbf{[#1]}}}\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}\setlist{leftmargin=1.3em}
 \author{John Picione}\email{john_picione@daytonastate.edu}\affiliation{Department of Biological and Physical Sciences, Daytona State College, Daytona Beach, Florida 32114, United States}
 \title{Which Molecules Could Redden Jupiter's Great Red Spot? A Computational Test of Azines, Azo Compounds, and Charged Polymethine Chains}
 \keywords{'''+kw.strip()+r'''}

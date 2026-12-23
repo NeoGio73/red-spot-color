@@ -155,17 +155,17 @@ The calculated barriers are too low. For azobenzene, the measured activation ent
 
 *Reaction: chain + NH~4~^+^ → chain-H^+^ + NH~3~, gas phase. B3LYP energies in hartree with the zero-point energy from GFN2-xTB, at GFN2-xTB shapes. The last column gives the reaction energy with def2-TZVP and, in parentheses, with 6-31G(d).*
 
-**Table S18. One molecule of hydrogen cyanide beside a base**
-
-@@S_PAIRS@@
-
-*B3LYP-D3(BJ)/def2-TZVPD at B3LYP-D3(BJ)/6-31+G(d) shapes, with the continuum (IEF-PCM) in both steps. Electronic energies. A negative value means that the ion pair, base-H^+^ with CN^−^, is the more stable arrangement. “No ion pair” means that the pair started as ions gave the proton back while it relaxed.*
-
-**Table S19. Separate molecules and ions in a continuum**
+**Table S18. Separate molecules and ions in a continuum**
 
 @@S_IONSEP@@
 
 *B3LYP-D3(BJ)/def2-TZVPD with IEF-PCM. Energies in hartree. The fourth column is the energy of base + HCN → base-H^+^ + CN^−^ with all four apart. The chains and DBU have GFN2-xTB shapes. The small molecules were optimized in the continuum with B3LYP-D3(BJ)/6-31+G(d).*
+
+**Table S19. One molecule of hydrogen cyanide beside a base**
+
+@@S_PAIRS@@
+
+*B3LYP-D3(BJ)/def2-TZVPD at B3LYP-D3(BJ)/6-31+G(d) shapes, with the continuum (IEF-PCM) in both steps. Electronic energies. A negative value means that the ion pair, base-H^+^ with CN^−^, is the more stable arrangement. “No ion pair” means that the pair started as ions gave the proton back while it relaxed.*
 
 **How far to trust these numbers.** The continuum undervalues the small ammonium ion. In acetonitrile, whose dielectric constant is near 36, protonated DBU has a measured p*K*~a~ of 24.31 and ammonium has 16.46.[@tshepelevitsh2019] The difference is @@MEAS@@ kJ/mol, and the calculation gives @@CALC@@ kJ/mol, which is @@OVER@@ kJ/mol too much. Water points the same way. There, ammonium and hydrogen cyanide are about equally strong acids, so moving the proton from one to the other should cost almost nothing, and the calculation gives +@@W78@@ kJ/mol at a dielectric constant of 78. The values for ammonia in Tables S18 and S19 are therefore too high, and the lead of the chains over ammonia is too large.
 
@@ -191,4 +191,4 @@ where *a* is the absorption per gram in L/(g·cm), *u* is the mass of haze per a
 
 @@S_SHAPES@@
 
-*Energies are in hartree. Largest force: largest component of the GFN2-xTB gradient, in units of 10^−4^ hartree/bohr, given where the shape was optimized with GFN2-xTB. All these are below 3.0, which confirms that the shapes are optimized. For shapes from DFT, the vibrations in Table S4 or in the ORCA output confirm a minimum, except for the last six members of the cis azo family and the tetrazine, for which vibrations were not calculated. For the shapes added for Tables S15 and S18, vibrations were calculated only at the top of the turn in the short azo compound. For the pairs with HCN, the energy is the one with def2-TZVPD, and ε is the dielectric constant. In the tetrazine, only the ring and the C–C bond lengths were optimized.*
+*Energies are in hartree. Largest force: largest component of the GFN2-xTB gradient, in units of 10^−4^ hartree/bohr, given where the shape was optimized with GFN2-xTB. All these are below 3.0, which confirms that the shapes are optimized. For shapes from DFT, the vibrations in Table S4 or in the ORCA output confirm a minimum, except for the last six members of the cis azo family and the tetrazine, for which vibrations were not calculated. For the shapes added for Tables S15 and S19, vibrations were calculated only at the top of the turn in the short azo compound. For the pairs with HCN, the energy is the one with def2-TZVPD, and ε is the dielectric constant. In the tetrazine, only the ring and the C–C bond lengths were optimized.*

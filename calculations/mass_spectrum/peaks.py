@@ -48,6 +48,7 @@ def figure(rows, U, top, path):
     a.scatter(k[o], h[o], s=9, color='#9A9A9A', zorder=2, label='Other peaks and background'); a.scatter(k[n], h[n], s=26, marker='s', color='#2F6DB5', zorder=3, label='Families assigned by Carlson et al.')
     both = m & np.array([i in fam for i in k]); a.scatter(k[m & ~both], h[m & ~both], s=34, marker='D', color='#B2401F', zorder=4, label='Mass also fits a charged chain'); a.scatter(k[both], h[both], s=34, marker='D', facecolor='#B2401F', edgecolor='#2F6DB5', lw=1.6, zorder=4, label='Both')
     for i, r in good.items(): a.annotate(str(i), (i, r['height']), xytext={163: (0, -10), 165: (0, 10)}.get(i, (-6, 0)), textcoords='offset points', ha='center' if i in (163, 165) else 'right', va='center', fontsize=8, color='#7E2C14', bbox=dict(fc='white', ec='none', pad=.6), zorder=5)
+    for i in (113, 141): a.annotate(str(i), (i, 100*U[i]/top), xytext=(6, 0), textcoords='offset points', ha='left', va='center', fontsize=8, color='#1F4E86', bbox=dict(fc='white', ec='none', pad=.6), zorder=5)   # the two tallest peaks
     a.set_yscale('log'); a.set_ylim(.05, 420); a.set_yticks([.1, 1, 10, 100]); a.set_yticklabels(['0.1', '1', '10', '100']); a.set_xlim(99, 201); a.set_xlabel('Mass-to-charge ratio, m/z'); a.set_ylabel('Height, % of the tallest peak'); a.set_title('Nine peaks have masses that also fit charged chains', loc='left')
     a.legend(loc='upper right', bbox_to_anchor=(1.0, 1.02), ncol=2, handletextpad=.2, columnspacing=1.2); fig.savefig(path); return fig
 if __name__ == '__main__':
