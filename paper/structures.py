@@ -16,10 +16,11 @@ def draw(ax, smi, name, note, want):
     AllChem.Compute2DCoords(m); X = m.GetConformer().GetPositions()[:, :2]; X = X-X.mean(0); X = X@np.linalg.svd(X, full_matrices=False)[2].T; X = X/1.5
     first = X[0, 0]; X = X*[-1, 1] if first > 0 else X; ring = m.GetRingInfo()
     for b in m.GetBonds():
-        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx(); p, q = X[i], X[j]; u = (q-p)/np.linalg.norm(q-p); n = np.array([-u[1], u[0]]); cut = lambda k: .24 if m.GetAtomWithIdx(k).GetSymbol() != 'C' else 0
+        i, j = b.GetBeginAtomIdx(), b.GetEndAtomIdx(); p, q = X[i], X[j]; u = (q-p)/np.linalg.norm(q-p); n = np.array([-u[1], u[0]]); cut = lambda k: (.24 if m.GetAtomWithIdx(k).GetTotalNumHs() else .29) if m.GetAtomWithIdx(k).GetSymbol() != 'C' else 0
         p, q = p+u*cut(i), q-u*cut(j); dbl = b.GetIsAromatic() and (min(i, j), max(i, j)) in ARO or b.GetBondTypeAsDouble() == 2
         two = lambda a, b_: ax.plot([a[0], b_[0]], [a[1], b_[1]], color='#111111', lw=1.1, solid_capstyle='round')
         if not dbl: two(p, q); continue
+        if any(sum(e.GetBondTypeAsDouble() == 2 and not e.GetIsAromatic() for e in m.GetAtomWithIdx(k).GetBonds()) == 2 for k in (i, j)): two(p+n*.07, q+n*.07); two(p-n*.07, q-n*.07); continue   # C=N=N: both pairs of lines on the axis, so the straight group looks straight
         near = [k.GetIdx() for e in (i, j) for k in m.GetAtomWithIdx(e).GetNeighbors() if k.GetIdx() not in (i, j)]; side = sum(np.sign((X[k]-X[i])@n) for k in near) if not b.IsInRing() else np.sign((X.mean(0)-X[i])@n)
         if len(near) and abs(side) > .5: s = np.sign(side); two(p, q); two(p+n*s*.13+u*(.1 if not cut(i) else 0), q+n*s*.13-u*(.1 if not cut(j) else 0))
         elif len(near) == 2: two(p, q); s = np.sign((X[near[-1]]-X[i])@n); two(p+n*s*.13+u*(.1 if not cut(i) else 0), q+n*s*.13-u*(.1 if not cut(j) else 0))
