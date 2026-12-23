@@ -3,7 +3,7 @@ usage: python mixture.py        reads only saved data; needs numpy, scipy, matpl
 import json, os, re, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H+'/..')
-import figures as F
+import figures as F, azobenzene
 from scipy.optimize import curve_fit, nnls
 import matplotlib.pyplot as plt
 WL, film, HC = F.WL, F.film, F.HC; load = lambda p: json.load(open(H+'/data/'+p))
@@ -13,7 +13,7 @@ VIB_CHAIN = {n: F.center_width_strength(*F.shapes(f'Cy{n}'))[1] for n in (5, 7, 
 DISORDER = (0, .05, .10)                                              # extra width if every molecule in the solid sits in a slightly different place: standard deviation in eV. Measured values for six organic semiconductors are 0.035 to 0.060 eV (Kaiser et al. 2021)
 def widths(d): e = lambda v: (v*v+(d*2.3548*8065.54)**2)**.5; return {n: e(v) for n, v in VIB_CHAIN.items()}, e(VIB_AZO)          # chain widths by length, azo width
 AZO_F, AZO_E = .0237-.0173, HC/454-HC/442                             # what vibration did to the short cis azo compound: oscillator strength up by 0.0064, 442 to 454 nm; applied to its relatives
-FIX_F, FIX_E = 1/1.56, .076                                           # error found for cis-azobenzene: 1.56 times too strong, 0.076 eV too red
+_dE, _r = azobenzene.error('cis'); FIX_F, FIX_E = 1/_r, -_dE                # error found for cis-azobenzene, with vibration: too strong by this factor and too far toward the red by this energy (see ../azobenzene.py)
 def band(E, f, fw, w=WL): return f/(4.319e-9*1.0645*fw)*np.exp(-4*np.log(2)*((1e7/w-E*8065.54)/fw)**2)     # L/(mol cm)
 CH = [dict(name=m['name'], C=m['carbons'], E=m['E']+SHIFT, f=m['f'], mw=mass(m['formula'])) for m in load('chain_family.json')]
 AZ = [dict(name=m['name'], E=m['E'][0]+AZO_E, f=m['f'][0]+AZO_F, mw=mass(m['formula'])) for m in load('cis_azo_family.json')]
@@ -55,8 +55,8 @@ def main():
     return R, smooth, RNG, MORE
 GOOD = .03
 def free(wc, wa, dE=0, sc=1): return [band(m['E']+dE, m['f']*sc, wa)/m['mw'] for m in AZ]+[band(m['E'], m['f'], wc[m['C']])/m['mw'] for m in CH if m['C'] > 3], ['azo']*len(AZ)+['chains']*sum(m['C'] > 3 for m in CH)
-def share_range(kind, wc, wa, dE, sc):                                # smallest and largest total share of one family among all mixtures that fit
-    cols, cl = free(wc, wa, dE, sc); A = np.array([F.azine(3, WL), F.azine(4, WL), *cols, F.FLAT]).T; row = np.array([0, 0, *[1. if l == kind else 0. for l in cl], 0])
+def share_range(kind, wc, wa, dE, sc, more=[]):                                # smallest and largest total share of one family among all mixtures that fit
+    cols, cl = free(wc, wa, dE, sc); cols, cl = cols+more, cl+['azo']*len(more); A = np.array([F.azine(3, WL), F.azine(4, WL), *cols, F.FLAT]).T; row = np.array([0, 0, *[1. if l == kind else 0. for l in cl], 0])
     ok = []
     for T in np.concatenate([[0], np.geomspace(1e-4, 1, 240)]):
         w = 30/max(T, 1e-3); x, _ = nnls(np.vstack([A, w*row]), np.append(film, w*T)); r = np.mean((A@x-film)**2)**.5

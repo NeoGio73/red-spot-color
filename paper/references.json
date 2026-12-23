@@ -376,5 +376,23 @@
 "",
 "Vol. 44, abstract 205.01",
 "https://ui.adsabs.harvard.edu/abs/2012DPS....4420501C"
+],
+"weigend2005": [
+"Weigend, F.; Ahlrichs, R.",
+"Balanced Basis Sets of Split Valence, Triple Zeta Valence and Quadruple Zeta Valence Quality for H to Rn: Design and Assessment of Accuracy",
+"Phys. Chem. Chem. Phys.",
+"2005",
+"7",
+"3297–3305",
+"10.1039/b508541a"
+],
+"desouza2018": [
+"de Souza, B.; Neese, F.; Izsák, R.",
+"On the Theoretical Prediction of Fluorescence Rates from First Principles Using the Path Integral Approach",
+"J. Chem. Phys.",
+"2018",
+"148",
+"034104",
+"10.1063/1.5010895"
 ]
 }

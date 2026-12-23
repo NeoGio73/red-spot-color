@@ -12,16 +12,30 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 | --- | --- | --- | --- |
 | Diazo compound, one C=C | 502 | 21 ± 4 | 376%, impossible |
 | Azo compound, one C=C on each side, trans | 426 | 180 ± 40 | 132%, impossible |
-| Azo compound, one C=C on each side, **cis** | 454 | 1,550 ± 250 | 9%, or 15 to 21% after correction |
+| Azo compound, one C=C on each side, **cis** | 454 | 1,550 ± 250 | 9%, or roughly 10 to 20% after correction |
 | Azo compound, two C=C on each side, trans | 429 | 1,190 ± 360 | 28%, but not seen among the main mass peaks |
 | Charged chain, 7 carbons, a nitrogen on each end | 471 (shifted) | 233,000 ± 19,000 | Band too narrow to fit |
 
 - The cis form of the short azo compound is the leading azo candidate. It has the formula C₆H₁₀N₂, one of the families in the mass spectrum, which cannot tell cis from trans.
-- It does not explain everything. Its fit is only fair (misfit 0.160 L/(g·cm)), because the solid still absorbs beyond 550 nm and this compound hardly does. It is also about 49 kJ/mol less stable than the trans form, so it would have to be made by the ultraviolet light and then survive.
+- It does not explain everything. Its fit is only fair (misfit 0.160 L/(g·cm)), because the solid still absorbs beyond 550 nm and this compound hardly does. The check on cis-azobenzene suggests that its band lies even farther from the green, near 419 nm. There it would hardly improve on azines alone. It is also 49 to 53 kJ/mol less stable than the trans form, so it would have to be made by the ultraviolet light and then survive.
 - No single candidate explains the red.
 - Azines alone cannot reproduce the solid (misfit 0.321 L/(g·cm)).
 - Three charged chains, with 5, 7 and 9 carbons, fit well (misfit 0.037 L/(g·cm)) only if their bands are about three times wider than vibration makes them. A mixture of related chains removes that problem, as the next table shows.
-- The ± values cover the random choice of vibrating shapes, not errors in the method. For trans-azobenzene, the calculated oscillator strength (0.0093 ± 0.0019) agrees with 0.0082 from measurement, and the band is 0.10 eV too far toward the red. For cis-azobenzene, held still, the calculated strength is 0.039 against 0.025 measured, and the band is 0.08 eV too far toward the red. The corrected range for the cis azo compound uses those two errors.
+- The ± values cover the random choice of vibrating shapes, not errors in the method. Measured azobenzene bands show how large those errors are. For trans-azobenzene, the calculated strength (0.0093 ± 0.0019) agrees with 0.0084 from measurement, and the band is 0.15 eV too far toward the red. For cis-azobenzene, the calculated strength is 1.43 times the measured one, and the band is 0.23 eV too far toward the red. `calculations/azobenzene.py` makes the comparison.
+
+**Independent check with ORCA.** Eight molecules were recalculated with ORCA 6.1.1 and a larger basis set, def2-TZVP(-f), in December 2026. The conclusions did not change.
+
+| Molecule | Share of the solid, this work | Share, ORCA |
+| --- | --- | --- |
+| Diazo compound, one C=C | 376% | 433% |
+| Azo compound, one C=C on each side, trans | 132% | 158% |
+| Azo compound, one C=C on each side, cis | 9% | 10% |
+| Azo compound, two C=C on each side, trans | 28% | 62% |
+| Azo compound, two C=C on each side, cis | not calculated | 2% |
+
+- The shares in this table are before any correction from azobenzene.
+- For the 7-carbon charged chain, the two programs agree within 0.01 eV in energy and 3% in strength when both use the same approximation.
+- ORCA's band shapes for the azo compounds were not used. The mean energy of a band should lie close to the excitation energy at rest, and these lie 0.12 to 0.43 eV below it. `calculations/orca_check/orca_check.py` shows the test. The cause has not been found.
 
 **Mixtures.** Families of related molecules were fitted together, always with azines. Each band has its width from vibration plus 0.05 eV of disorder. Measured values for six organic semiconductors are 0.035 to 0.060 eV (Kaiser et al., 2021).
 
@@ -43,20 +57,22 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 
 | Folder | Contents |
 | --- | --- |
-| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of eight molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. |
+| `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of nine molecules. `mixture/`: families of charged chains and cis azo compounds, and the mixture fits. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. `azobenzene.py`: calculated bands against measured ones. `orca_check/`: the comparison with ORCA. |
 | `figures/` | The figures. |
 | `paper/` | The manuscript draft. `manuscript.md` is the text, and `build.py` fills in the numbers and makes the PDF. |
-| `orca/` | Input files for an independent check in ORCA with a larger basis set. Eight molecules. The first run started on December 22, 2026. Start with `RedSpot_ORCA/START_HERE.txt`. |
+| `orca/` | Input files (`RedSpot_ORCA/`) and results (`results/`) of the independent check with ORCA. |
 | `record/` | `literature_check.md` says what has been published about the red molecules. `notebook.ipynb` holds every calculation in the order it was run, including attempts that were later replaced. It is a record and will not run from start to finish. |
 
 ## How to use it
 
-**Redraw the figures.** This takes a few seconds and prints the numbers in the tables above.
+**Redraw the figures.** This takes less than a minute and prints the numbers in the tables above.
 
 1. `pip install numpy scipy matplotlib`
 2. `python calculations/figures.py`
 3. `python calculations/mixture/mixture.py`
 4. `python calculations/mass_spectrum/peaks.py`
+5. `python calculations/azobenzene.py`
+6. `python calculations/orca_check/orca_check.py`
 
 **Repeat the calculations.** These need PySCF, which runs on Linux or macOS (on Windows, use WSL).
 
@@ -69,7 +85,7 @@ Molecule codes: `DZ2` diazo, `AZ1` azo with one C=C on each side, `AZ2` azo with
 ## Methods
 
 - **Shapes in the screen:** GFN2-xTB, all-trans. The tetrazine ring is a flat B3LYP/6-31G(d) shape.
-- **Shapes and vibrations:** B3LYP/6-31G(d), gas phase. The saved diazo vibrations came from an analytic calculation, and the others from the faster numerical one in `vib_geo.py`. Rerunning that script on the diazo compound changes its frequencies by up to 20 cm⁻¹.
+- **Shapes and vibrations:** B3LYP/6-31G(d), gas phase. The saved vibrations of the diazo compound and cis-azobenzene came from an analytic calculation, and the others from the faster numerical one in `vib_geo.py`. Rerunning that script on the diazo compound changes its frequencies by up to 20 cm⁻¹.
 - **Excitations:** CAM-B3LYP/6-31G(d), gas phase, with PySCF. The neutral molecules use the Tamm-Dancoff approximation. The charged chains use full TD-DFT and are shifted by 0.84 eV, the average error for three measured dyes of the same type.
 - **Mixtures:** the charged chains have GFN2-xTB shapes. The cis azo compounds have B3LYP/6-31G(d) shapes. Band widths were calculated for the plain chains of 5, 7 and 9 carbons and for one cis azo compound, and copied to their relatives.
 - **Lab solid:** absorption index read from the vector curve in Figure 3 of Carlson et al., with an assumed density of 1 g/cm³.

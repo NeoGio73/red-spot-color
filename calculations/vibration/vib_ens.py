@@ -1,6 +1,6 @@
 """Step 2: vibrating shapes of a molecule and the lowest two excitations of each, CAM-B3LYP/6-31G(d).
 usage: python vib_ens.py <molecule> <shapes> <kelvin> <1 = full TD-DFT, 0 = TDA> <part> <parts>
-The runs in data/:  DZ2 128 300 0 0 1 | AB 48 300 0 0 1 | AZ1 96 300 0 0 1 | AZ1c 64 300 0 0 1 | AZ2 48 300 0 (0 and 1) 2 | Cy5, Cy7 and Cy9 48 300 1 0 1
+The runs in data/:  DZ2 128 300 0 0 1 | AB 48 300 0 0 1 | AZ1 96 300 0 0 1 | AZ1c 64 300 0 0 1 | AZ2 and ABc 48 300 0 (0 and 1) 2 | Cy5, Cy7 and Cy9 48 300 1 0 1
 Finished shapes are skipped, so an interrupted run can be started again. 48 and 96 are not powers of 2, so SciPy prints a harmless warning."""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from vib import *

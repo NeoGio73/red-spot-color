@@ -1,9 +1,9 @@
 """Builds the manuscript from manuscript.md, references.json and the saved results.
 usage: python build.py            writes manuscript.pdf (needs pandoc, pdflatex and the achemso class) and doc/*.md, the same text for the shared doc
-Tables 3 and 4 and the numbers written as @@NAME@@ are filled in from ../calculations, so they always agree with the scripts there."""
+Tables 3 to 5 and the numbers written as @@NAME@@ are filled in from ../calculations, so they always agree with the scripts there."""
 import contextlib, io, json, os, re, shutil, subprocess, sys
-H = os.path.dirname(os.path.abspath(__file__)); C = H+'/../calculations/'; sys.path[:0] = [C, C+'mixture', C+'mass_spectrum']
-import mixture as X, peaks as K
+H = os.path.dirname(os.path.abspath(__file__)); C = H+'/../calculations/'; sys.path[:0] = [C, C+'mixture', C+'mass_spectrum', C+'orca_check', C+'method_check']
+import mixture as X, peaks as K, orca_check as Q, azobenzene as A, figures as F, method_check as M, numpy as np
 with contextlib.redirect_stdout(io.StringIO()): R, SMOOTH, RNG, MORE = X.main()
 T0, T5, T1 = 'vibration', 'vibration + 0.05 eV', 'vibration + 0.10 eV'; f3 = lambda v: f'{v:.3f}'; share = lambda v: f'{v:.0f}%' if v >= 2 else (f'{v:.1f}%' if v >= .5 else f'{v:.2f}%')
 def row(name, key): return f'| {name} | '+(share(R[f'{key}, {T5}'][1][2:].sum()))+' | '+' | '.join(f3(R[f'{key}, {t}'][2]) for t in (T0, T5, T1))+' |'
@@ -16,6 +16,26 @@ table4 = '\n'.join(f'| {r["calc"]:.3f} | {ion(r["ion"])} | {r["error"]:+.1f} | {
 L = MORE['lengths', T5]; mv = [MORE['moved', T5, d] for d in (-.1, .1)]; c22 = [R[f'chain family, any amounts, {t}'][2] for t in (T0, T5, T1)]; W = X.VIB_CHAIN; r10 = lambda v: f'{round(v, -1):,.0f}'
 V = dict(TABLE3=table3, TABLE4=table4, W5=r10(W[5]), W7=r10(W[7]), W9=r10(W[9]), C22A=f3(c22[0]), C22B=f3(c22[1]), C22SHARE=f'{R["chain family, any amounts, "+T5][1][2:].sum():.1f}', C3B=f3(R['chain family, one amount per length, '+T5][2]), S5=f'{L[0]:.2f}', S7=f'{L[1]:.2f}', S9=f'{L[2]:.2f}',
     MOVE=f'{f3(min(mv))} and {f3(max(mv))}', R15=f'{MORE["random", T5, 15]:.0f}', R10=f'{MORE["random", T5, 10]:.0f}', MINCH=f'{min(v["chains"][0] for v in RNG.values()):.2f}', MAXAZ=f'{RNG[T5]["azo"][1]:.0f}', MAXAZC=f'{RNG[T5+", azo corrected"]["azo"][1]:.0f}', SEEN=f3(MORE['seen', T5]), BOTH=f3(R[f'both families, any amounts, {T5}'][2]), BETTER='slightly better' if c22[1] < SMOOTH else 'no better')
+# ---------------------------------------------------------------- the check with ORCA and the correction from cis-azobenzene
+O, ERR, FIX = Q.results(); to = lambda *v, f='.0f', j=' to ': (lambda a, b: a if a == b else a+j+b)(format(min(v), f), format(max(v), f)); d_ = lambda k: O[k]['mean']-O[k]['rest']; dash = lambda v, f: '–' if v is None else format(v, f); st = lambda v: '–' if v is None else (f'{v:.5f}' if v < .001 else f'{v:.4f}' if v < 1 else f'{v:.2f}')
+ORC = [('Diazo, one C=C', 'diazo'), ('Short azo, trans', 'azo_one'), ('Short azo, cis', 'azo_one_cis'), ('Longer azo, trans', 'azo_two'), ('Longer azo, cis', 'azo_two_cis'), ('Azobenzene, trans', 'azobenzene'), ('Azobenzene, cis', 'azobenzene_cis'), ('Charged chain, 7 C', 'chain7')]
+pct = lambda o: f'{o["share"][0]:.0f}%' if 'share' in o else '–'
+tableo = '\n'.join(f'| {n} | {dash(o["cloud_rest"], ".2f")} | {o["rest"]:.2f} | {st(o["cloud_f"])} | {st(o["f_rest"] if k == "chain7" else o["f"])} | {dash(o.get("cloud_share") and o["cloud_share"][0], ".0f")}{"%" if o.get("cloud_share") else ""} | {pct(o)} |' for n, k in ORC for o in [O[k]])
+own, orc, two = ([v for (k, w, t), v in FIX.items() if k == m and w == q] for m, q in (('azo_one_cis', 'this work'), ('azo_one_cis', 'ORCA'), ('azo_two_cis', 'ORCA')))
+def method_range():                                                   # short cis azo compound in each setting of ../calculations/method_check, corrected by cis-azobenzene in the same setting; vibration changes cis-azobenzene as in the main calculation
+    with contextlib.redirect_stdout(io.StringIO()): out, runs = M.report()
+    c, w, f = F.center_width_strength(*F.shapes('AZ1c')); g = A.measured('cis')[1]; f0, f1 = A.at_rest('ABc')[1], A.calculated('cis')[2]; v = []
+    for key, (ratio, _, dE) in out['AZ1c'].items():
+        r = runs['ABc'][-1][key[0]][key[1]]; v.append(Q.share('azo_one_cis', F.band((c+dE, w, f*ratio*g/(r['f'][0]*f1/f0)), F.WL))[0])
+    return v
+MC = method_range(); every = [own[0][2], orc[0][2]]+MC; five = lambda x: 5*round(x/5); sh = F.center_width_strength(*F.shapes('AZ1c'))[0]-A.at_rest('AZ1c')[0], A.calculated('cis')[0]-A.at_rest('ABc')[0]            # every: shares of the short cis azo compound after the correction of its strength alone
+def trans(c, k): (e, w, f), (dE, r) = F.center_width_strength(*F.shapes(c)), A.error('trans'); return Q.share(k, F.band((e-dE, w, f/r), F.WL))[0]
+W0, W5 = X.widths(0), X.widths(.05); long_ = F.band((O['azo_two_cis']['center'], W5[1], O['azo_two_cis']['f']), F.WL)/Q.MW['azo_two_cis']; fam8 = F.fit([X.band(m['E'], m['f'], W5[1])/m['mw'] for m in X.AZ]+[long_])[2]
+V.update(TABLEO=tableo, AZ1B=f'{trans("AZ1", "azo_one"):.0f}', AZ2B=f'{trans("AZ2", "azo_two"):.0f}', ABE=f'{-A.error("trans")[0]:.2f}', ABCF=f'{A.calculated("cis")[2]:.3f}', ABCFS=f'{A.spread("ABc")[1]:.3f}', ABCR=f'{A.error("cis")[1]:.2f}', ABCE=f'{-A.error("cis")[0]:.2f}', PASS=f'{max(abs(d_("diazo")), abs(d_("chain7"))):.2f}', FAILT=to(*[-d_(k) for k in ('azo_one', 'azo_two', 'azobenzene')], f='.2f'), FAILC=to(*[-d_(k) for k in ('azo_one_cis', 'azo_two_cis', 'azobenzene_cis')], f='.2f'), SHC=to(*[-v for v in sh], f='.2f'),
+    RELAX=f'{O["azo_one"]["rest"]-O["azo_one"]["origin"]:.2f}', CLIMB=f'{O["azo_one"]["mean"]-O["azo_one"]["origin"]:.2f}', ODZ=f'{O["diazo"]["share"][0]:.0f}', OAZ=f'{O["azo_one"]["share"][0]:.0f}', OA2=f'{O["azo_two"]["share"][0]:.0f}', OCIS=f'{O["azo_one_cis"]["share"][0]:.0f}', OABCR=f'{ERR["azobenzene_cis"][1]:.1f}',
+    CNM=to(*[v[0] for v in own]), CEPS=f'{round(own[0][1], -1):,.0f}', CSH=to(*[v[2] for v in own]), CMF=to(*[v[3] for v in own], f='.3f'), C1=f'{own[0][2]:.0f}', O1=f'{orc[0][2]:.0f}', C2NM=f'{own[1][0]:.0f}', O2CNM=f'{orc[1][0]:.0f}', C2MF=f3(own[1][3]), O2CMF=f3(orc[1][3]), MCR=to(*MC), CISR=f'{five(min(every))} to {five(max(every))}', OGAP=f'{Q.HARTREE*(Q.total_energy("azo_one_cis")-Q.total_energy("azo_one")):.0f}',
+    O2NM=f'{F.HC/O["azo_two_cis"]["center"]:.0f}', O2SH=to(O['azo_two_cis']['share'][0], *[v[2] for v in two]), O2MF=to(O['azo_two_cis']['share'][1], *[v[3] for v in two], f='.3f'), FAM8=f3(fam8), MINCH8=f'{min(X.share_range("chains", *w, 0, 1, [F.band((O["azo_two_cis"]["center"], w[1], O["azo_two_cis"]["f"]), F.WL)/Q.MW["azo_two_cis"]])[0] for w in (W0, W5)):.2f}')
+print('ranges:', {k: V[k] for k in ('CSH', 'C1', 'O1', 'C2NM', 'O2CNM', 'C2MF', 'O2CMF', 'ABCR', 'ABCE', 'ABCF', 'ABCFS', 'SHC', 'MAXAZC', 'MCR', 'CISR', 'O2SH', 'O2MF', 'FAM8', 'MINCH8', 'MINCH')}, 'every:', [round(e, 1) for e in every])
 s = open(H+'/manuscript.md').read(); s = re.sub(r'<!--.*?-->\s*', '', s, flags=re.S).replace("'", '’')
 for k, v in V.items(): s = s.replace(f'@@{k}@@', v)
 assert '@@' not in s, re.findall(r'@@\w+@@', s)
@@ -38,7 +58,7 @@ for i, p in enumerate(parts): open(f'{H}/doc/{i+1:02d}_{re.sub("[^a-z]+", "_", n
 open(f'{H}/doc/{len(parts)+1:02d}_references.md', 'w').write('## References\n\n'+uni(chem('\n'.join(reflist)))+'\n')
 # the same text as a Word file with the pictures in place, which the shared doc can import
 TITLE = "Which Molecules Could Redden Jupiter's Great Red Spot? A Computational Test of Azines, Azo Compounds, and Charged Polymethine Chains"
-word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 2, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
+word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 3, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
 subprocess.run(['pandoc', '-f', 'markdown-smart-implicit_figures-citations', '-o', H+'/manuscript.docx'], input=word, text=True, check=True)
 # ---------------------------------------------------------------- the PDF in the journal's layout
 def tex(t): return subprocess.run(['pandoc', '-f', 'markdown-smart-citations+superscript+subscript-implicit_figures', '-t', 'latex', '--shift-heading-level-by=-1', '--wrap=none'], input=t, capture_output=True, text=True, check=True).stdout
