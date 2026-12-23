@@ -1,6 +1,6 @@
 # What makes the Great Red Spot red?
 
-Ultraviolet light turns ammonia and acetylene into a reddish solid whose color matches Jupiter's storm (Carlson et al., 2016). Nobody has shown which molecules in that solid make the color. This repository holds quantum-chemistry tests of candidate molecules.
+Ultraviolet light turns ammonia and acetylene into a reddish solid whose color matches Jupiter's storm (Carlson et al., 2016). Nobody has shown which molecules in that solid make the color. This repository holds quantum-chemistry tests of candidate molecules, and the research paper about them.
 
 **Status:** unpublished work in progress, December 2026. John Picione, Daytona State College.
 
