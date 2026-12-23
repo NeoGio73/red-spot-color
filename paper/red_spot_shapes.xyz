@@ -1521,7 +1521,7 @@ H       0.28860      1.78242      4.68840
 H       2.11554      0.11612      4.38904
 H       2.13648     -1.35665      2.37317
 7
-69. Ammonia, with HCN, from molecules, gas; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.066039 hartree
+69. Ammonia, with HCN, from molecules, gas; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.066039 hartree
 N      -0.00006      0.00000      0.03675
 H       0.94608     -0.00000     -0.34215
 H      -0.47304      0.81933     -0.34237
@@ -1530,7 +1530,7 @@ H      -0.00002     -0.00000      2.05871
 C       0.00002     -0.00000      3.15106
 N       0.00004      0.00000      4.31036
 7
-70. Ammonia, with HCN, from ions, gas; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.066028 hartree
+70. Ammonia, with HCN, from ions, gas; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.066028 hartree
 N      -0.00008     -0.00000     -0.12374
 H       0.94588     -0.00000     -0.50354
 H      -0.47293      0.81915     -0.50384
@@ -1539,7 +1539,7 @@ H      -0.00006     -0.00000      1.89668
 C       0.00006      0.00000      2.98946
 N       0.00004      0.00000      4.14882
 7
-71. Ammonia, with HCN, from molecules, ε = 10; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.077195 hartree
+71. Ammonia, with HCN, from molecules, ε = 10; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.077195 hartree
 N       0.00063      0.00000      0.09262
 H       0.94420     -0.00000     -0.29531
 H      -0.47215      0.81795     -0.29247
@@ -1548,7 +1548,7 @@ H       0.00037      0.00000      1.97704
 C      -0.00028     -0.00000      3.09007
 N      -0.00062     -0.00000      4.25053
 7
-72. Ammonia, with HCN, from ions, ε = 10; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.070823 hartree
+72. Ammonia, with HCN, from ions, ε = 10; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.070823 hartree
 N       0.00090      0.00000      0.07528
 H       0.96064     -0.00000     -0.27957
 H      -0.48127      0.83245     -0.27360
@@ -1557,7 +1557,7 @@ H       0.00324     -0.00000      1.17198
 C       0.00081      0.00000      2.90185
 N      -0.00307      0.00000      4.07767
 7
-73. Ammonia, with HCN, from molecules, ε = 40; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.078591 hartree
+73. Ammonia, with HCN, from molecules, ε = 40; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.078591 hartree
 N       0.00062      0.00000      0.09851
 H       0.94405     -0.00000     -0.29004
 H      -0.47207      0.81783     -0.28723
@@ -1566,7 +1566,7 @@ H       0.00036      0.00000      1.96801
 C      -0.00028     -0.00000      3.08370
 N      -0.00061     -0.00000      4.24429
 7
-74. Ammonia, with HCN, from ions, ε = 40; CH4N2; charge 0; B3LYP-D3/6-31+G(d); energy -150.076613 hartree
+74. Ammonia, with HCN, from ions, ε = 40; CH4N2; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -150.076613 hartree
 N       0.00079     -0.00000      0.06276
 H       0.96071      0.00000     -0.29240
 H      -0.48129      0.83251     -0.28680
@@ -1575,7 +1575,7 @@ H       0.00325     -0.00000      1.14137
 C       0.00070     -0.00000      2.94247
 N      -0.00286      0.00000      4.11939
 18
-75. Neutral chain, 5 C, with HCN, from molecules, gas; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.435018 hartree
+75. Neutral chain, 5 C, with HCN, from molecules, gas; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.435018 hartree
 N       3.34044     -0.45929      0.50589
 C       2.10121     -0.55483     -0.06923
 C       0.96485      0.04771      0.37468
@@ -1595,7 +1595,7 @@ H      -5.53588      0.23130     -1.31356
 C      -6.42483     -0.02512     -1.90194
 N      -7.36075     -0.30117     -2.52835
 18
-76. Neutral chain, 5 C, with HCN, from ions, gas; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.435081 hartree
+76. Neutral chain, 5 C, with HCN, from ions, gas; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.435081 hartree
 N       3.37227     -0.50068      0.46866
 C       2.12097     -0.56950     -0.08395
 C       1.00533      0.05293      0.38455
@@ -1615,7 +1615,7 @@ H      -5.44088      0.25899     -1.24090
 C      -6.27179     -0.05532     -1.88403
 N      -7.15035     -0.37899     -2.56836
 18
-77. Neutral chain, 5 C, with HCN, from molecules, ε = 10; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.455305 hartree
+77. Neutral chain, 5 C, with HCN, from molecules, ε = 10; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.455305 hartree
 N       3.31956     -0.41229      0.43836
 C       2.08006     -0.53609     -0.08582
 C       0.94211      0.06720      0.38445
@@ -1635,7 +1635,7 @@ H      -5.41730      0.22014     -1.29149
 C      -6.32795     -0.03769     -1.88628
 N      -7.27734     -0.30297     -2.49887
 18
-78. Neutral chain, 5 C, with HCN, from ions, ε = 10; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.461917 hartree
+78. Neutral chain, 5 C, with HCN, from ions, ε = 10; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.461917 hartree
 N       3.29650     -0.43700      0.36601
 C       2.06161     -0.54765     -0.12888
 C       0.93605      0.08310      0.37368
@@ -1655,7 +1655,7 @@ H      -4.72560      0.44708     -0.78576
 C      -6.14069     -0.12099     -1.92034
 N      -7.02905     -0.47891     -2.60621
 18
-79. Neutral chain, 5 C, with HCN, from molecules, ε = 40; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.458133 hartree
+79. Neutral chain, 5 C, with HCN, from molecules, ε = 40; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.458133 hartree
 N       3.30261     -0.41702      0.39160
 C       2.05719     -0.53436     -0.11297
 C       0.93062      0.08639      0.36757
@@ -1675,7 +1675,7 @@ H      -5.36778      0.20614     -1.26112
 C      -6.23524     -0.09919     -1.90698
 N      -7.13371     -0.40968     -2.57327
 18
-80. Neutral chain, 5 C, with HCN, from ions, ε = 40; C6H9N3; charge 0; B3LYP-D3/6-31+G(d); energy -398.468644 hartree
+80. Neutral chain, 5 C, with HCN, from ions, ε = 40; C6H9N3; charge 0; B3LYP-D3(BJ)/6-31+G(d); energy -398.468644 hartree
 N       3.30266     -0.43380      0.37820
 C       2.07252     -0.54544     -0.12154
 C       0.94293      0.08746      0.37528

@@ -92,10 +92,11 @@ document}\label{files-that-come-with-this-document}}
   gives its name, formula, charge, method, and energy. Most molecule
   viewers can open it. Table S21 lists the contents.
 \item
-  \textbf{The repository} holds the vibrations, the excitations of every
-  vibrating shape, the digitized curves, the ORCA input and output
-  files, and the code for every fit, table, and figure:
-  \url{https://github.com/NeoGio73/red-spot-color}.
+  \textbf{The repository},
+  \mbox{\url{https://github.com/NeoGio73/red-spot-color}}, holds the
+  vibrations, the excitations of every vibrating shape, the digitized
+  curves, the ORCA input and output files, and the code for every fit,
+  table, and figure.
   \textcolor{open}{\textbf{[OPEN: replace with the DOI of the archived version]}}
 \end{itemize}
 
@@ -362,10 +363,18 @@ The last column gives the two lowest vibrations of each molecule. None
 is imaginary, so every shape is a minimum. Charged chains are listed
 before the 0.836 eV correction.}
 
+Two rows need a comment. The band of the diazo compound is very weak
+while the molecule is flat and still, and vibration supplies nearly all
+of its strength. The longer trans azo compound is the least certain row.
+Five of its 48 shapes carry 56\% of the strength, so its shift of 0.03
+eV toward higher energy means nothing, and its strength is known only to
+about 25\%.
+
 The vibrations of the diazo compound and of cis-azobenzene came from
 analytic second derivatives, and the others from numerical differences
 of the forces. Vibrations below 20 cm\textsuperscript{−1} would have
-been raised to that value, but none occurred.
+been raised to that value before the shapes were drawn, but none
+occurred.
 
 \needspace{15.4\baselineskip}
 
@@ -413,6 +422,11 @@ Trans: one band at 443.3 nm, standard deviation 32.5 nm, 460 L/(mol·cm).
 Cis: two bands, 425.2 nm, 25.2 nm, 1050 L/(mol·cm), and 453.4 nm, 33.0
 nm, 510 L/(mol·cm). The ORCA rows combine the energy at rest and the
 strength from ORCA with the shift and width from the vibrating shapes.}
+
+The strengths from ORCA are the areas of its bands (Table S7). They are
+too high for both forms, by factors of 3.7 and 2.1. If ORCA makes the
+other azo compounds too strong as well, they need more of the solid than
+Table 3 of the paper gives for ORCA. Table S10 shows how much more.
 
 \begin{figure}[htbp]
 \centering
@@ -574,6 +588,12 @@ the displacement of each vibration in ORCA's output. The last column
 shows the share of the solid that the ORCA band would give if it were
 used as it is. These values were not used in the paper.}
 
+The sum of K² shows how far a molecule moves toward its excited shape.
+Large movements strain a model that starts from one shape, but they do
+not explain the failures by themselves. The short trans azo compound has
+the largest mismatch and one of the smaller sums. The cause was not
+found.
+
 If the band shapes of ORCA were taken as they are, the short trans azo
 compound would need 25\% of the solid and not more than 100\%. This is
 the one conclusion that depends on setting the shapes aside, and it is
@@ -729,12 +749,17 @@ C\textsubscript{10}H\textsubscript{15}N\textsubscript{2}\textsuperscript{+}
 \end{longtable}
 
 \emph{CAM-B3LYP/6-31G(d), full TD-DFT, shapes from GFN2-xTB. The twist
-code gives the bonds along the chain from the first nitrogen to the
-last, t for trans and c for cis. The energy is as calculated, and the
-wavelength includes the 0.836 eV correction. The amounts are those of
-the best fit with all amounts free, for a disorder of 0, 0.05, and 0.10
-eV, in mass \% of the solid. A dash means zero. The fit has many
-solutions of nearly the same quality, so single amounts mean little.}
+code covers the C--C bonds of the chain in order, single and double
+alike, t for trans and c for cis. A SMILES code shows the twist of
+double bonds only, so two rows for the plain 7-carbon chain share one
+SMILES code and differ in the twist of a single bond. The energy is as
+calculated, and the wavelength includes the 0.836 eV correction. The
+amounts are those of the best fit with all amounts free, for a disorder
+of 0, 0.05, and 0.10 eV, in mass \% of the solid. A dash means zero. The
+fit has many solutions of nearly the same quality, so single amounts
+mean little. The C2,C4 dimethyl chain is strained: in Table S21 it lies
+59 kJ/mol above its C1,C5 isomer. Table S22 tests other chains in its
+place.}
 
 \needspace{14.1\baselineskip}
 
@@ -802,13 +827,15 @@ Two C=C on each side (ORCA) &
 \end{longtable}
 
 \emph{CAM-B3LYP/6-31G(d), Tamm--Dancoff approximation, shapes from
-B3LYP/6-31G(d). For the first seven, the wavelength and the strength
-used in the fits include the effect of vibration found for the first one
-(12 nm toward the red, 0.0064 added to f, width 3,320
-cm\textsuperscript{−1}). The last one was calculated with ORCA. Its
-shift and width with vibration are those of the first one.}
+B3LYP/6-31G(d). For the first seven, the band used in the fits includes
+the effect of vibration found for the first one: a shift of 0.074 eV
+toward the red, which is 11 to 13 nm depending on where the band lies,
+0.0064 added to f, and a width of 3,320 cm\textsuperscript{−1}. The last
+one was calculated with ORCA. It has the same shift and width, but its
+strength is the one that ORCA gives with vibration (Table S7), and not
+its strength at rest plus 0.0064.}
 
-\needspace{24.8\baselineskip}
+\needspace{26.6\baselineskip}
 
 \hypertarget{fits-to-the-red-solid}{%
 \section{10. Fits to the red solid}\label{fits-to-the-red-solid}}
@@ -852,9 +879,11 @@ Longer azo, trans, corrected & 0.12 & -- & 44 & 1.35 & 0.225 \\
 Charged chain, 7 C & 0.34 & 1.4 & 0.05 & 1.35 & 0.228 \\
 ORCA: diazo, one C=C & 0.70 & 1.1 & 433 & 1.13 & 0.068 \\
 ORCA: short azo, trans & 0.16 & -- & 158 & 1.37 & 0.238 \\
+ORCA: short azo, trans, corrected & -- & -- & 694 & 1.44 & 0.290 \\
 ORCA: short azo, cis & 1.3 & 0.08 & 9.9 & 1.29 & 0.183 \\
 ORCA: short azo, cis, corrected & 0.85 & -- & 24 & 1.40 & 0.265 \\
 ORCA: longer azo, trans & 0.25 & -- & 62 & 1.33 & 0.211 \\
+ORCA: longer azo, trans, corrected & -- & -- & 280 & 1.40 & 0.258 \\
 ORCA: longer azo, cis & 0.61 & 1.2 & 2.2 & 1.17 & 0.091 \\
 ORCA: longer azo, cis, corrected & 0.98 & 0.67 & 5.5 & 1.26 & 0.156 \\
 \end{longtable}
@@ -865,6 +894,11 @@ term is given as its contribution at 500 nm, where the solid absorbs
 1.99 L/(g·cm). Its own size varies as 1/λ, because k is constant.
 ``Corrected'' means divided by the error in strength and moved by the
 error in energy found with azobenzene in the same form (Table S5).}
+
+The two ORCA rows for corrected trans azo compounds divide by the factor
+of 3.7 found with trans-azobenzene. A factor that large may not carry
+over from one molecule to another, so these rows show how uncertain the
+strengths of the trans compounds are. They do not give better values.
 
 \needspace{22.7\baselineskip}
 
@@ -924,7 +958,10 @@ Both families, any amounts & 0 & -- & 0.02 & 19 & 1.03 & 0.016 \\
 \emph{Units as in Table S10. The column ``Candidates'' gives the total
 for the family. The first line differs slightly from the short cis azo
 compound in Table S10, because the family uses rounded values for the
-effect of vibration.}
+effect of vibration. With both families and 0.05 eV of disorder, the
+total of 23\% is 22.5\% azo compounds and 0.6\% chains. At 0.10 eV the
+best fit uses no azo compound at all, so its total is that of the chains
+alone.}
 
 The constant term is large in every good fit. Figure S3 shows the best
 fit with charged chains at 0.05 eV of disorder. There it supplies 36\%
@@ -944,7 +981,7 @@ family rises from 0.015 to 0.347 L/(g·cm).
 \end{minipage}
 \end{figure}
 
-\needspace{15.8\baselineskip}
+\needspace{16.7\baselineskip}
 
 \textbf{Table S12. How far the mixtures can vary}
 
@@ -984,12 +1021,14 @@ Misfit, every chain band moved by +0.1 eV & -- & 0.024 & 0.014 \\
 36\% & 68\% \\
 Misfit, only the 15 chains with a matching mass & 0.111 & 0.092 &
 0.062 \\
+Misfit, without the C2,C4 dimethyl chain & 0.064 & 0.049 & 0.029 \\
 \end{longtable}
 
 \emph{The first four rows give the smallest and largest share of a
 family among all mixtures that fit to 0.03 L/(g·cm) or better, with all
-amounts of both families free. The last rows test the chain family
-alone.}
+amounts of both families free. The other rows test the chain family
+alone. At 0.05 eV, every random draw that fitted to 0.03 L/(g·cm)
+contained the C2,C4 dimethyl chain.}
 
 \needspace{12\baselineskip}
 
@@ -1048,6 +1087,11 @@ C\textsubscript{10}H\textsubscript{19}N\textsubscript{2}\textsuperscript{+}
 C\textsubscript{10}H\textsubscript{21}N\textsubscript{2}\textsuperscript{+}
 & 169.1699 & 169.1723 & +2.4 & −1.4 & 31.5 \\
 \end{longtable}
+
+\emph{These are the nine strongest peaks with a known formula. Those at
+m/z 127 and 155 have an odd number of carbon atoms. They are not in the
+families marked in Figure 5 of the paper, where they are gray points.
+The five family peaks left out are weaker than these nine.}
 
 \needspace{16.7\baselineskip}
 
@@ -1165,9 +1209,11 @@ unpaired electrons, and one vibration is imaginary (293i
 cm\textsuperscript{−1}). Vibrations lower the top by 9.6 kJ/mol at zero
 temperature, and the free energy of activation is 67.9 kJ/mol at 298 K
 and nearly the same at 178 K. Vibrations below 50 cm\textsuperscript{−1}
-were raised to 50 for this. No vibrations were calculated at the other
-tops, so they are not proven to be tops of single steps. They only show
-that those routes cost much more.
+were raised to 50 for this. The limit is higher than the 20
+cm\textsuperscript{−1} of Table S4, because very soft vibrations distort
+a free energy more than they distort the sampled shapes. No vibrations
+were calculated at the other tops, so they are not proven to be tops of
+single steps. They only show that those routes cost much more.
 
 The ring forms when the two outer carbon atoms of the C=C--N=N--C=C
 chain join. It is a cyclic azine, 4,5-dimethyl-4,5-dihydropyridazine,
@@ -1368,7 +1414,10 @@ better. DBU holds the proton more tightly than the 5- and 7-carbon
 chains, by about 14 kJ/mol in both cases. Counted from the measured
 value of DBU, the charged chains would have p\emph{K}\textsubscript{a}
 values of 21.8 and 21.9 in acetonitrile. Zero-point energies are not
-included. An error of two or three units would not be surprising.
+included. The chains and DBU also kept their gas-phase GFN2-xTB shapes
+in Table S18, while the small molecules were optimized in the continuum,
+and the effect of this was not estimated. An error of two or three units
+would not be surprising.
 
 \needspace{12\baselineskip}
 
@@ -1421,9 +1470,12 @@ Charged chain, 7 C & 14.3 & 0.09 \\
 \end{longtable}
 
 \emph{Gaps are averages in percentage points of reflectance. Calculated
-molecules have their bands with vibration at 300 K.}
+molecules have their bands with vibration at 300 K. The solid needs more
+here than the 20 to 40 µg/cm² that radiative-transfer studies with
+scattering find, so the amounts are rough. The single charged chain fits
+worst because its band is narrow.}
 
-\needspace{17.0\baselineskip}
+\clearpage
 
 \hypertarget{shapes-and-energies}{%
 \section{15. Shapes and energies}\label{shapes-and-energies}}
@@ -1432,11 +1484,11 @@ molecules have their bands with vibration at 300 K.}
 
 \begin{longtable}[]{@{}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0417}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.4359}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0865}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1955}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.2564}}
   >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1026}}
-  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0737}}@{}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.0769}}@{}}
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedleft
 No.
@@ -1659,41 +1711,41 @@ C\textsubscript{6}H\textsubscript{10}N\textsubscript{2} & B3LYP/6-31G(d)
 C\textsubscript{12}H\textsubscript{10}N\textsubscript{2} &
 B3LYP/6-31G(d) & −572.698353 & -- \\
 69 & Ammonia, with HCN, from molecules, gas &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.066039
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.066039 & -- \\
 70 & Ammonia, with HCN, from ions, gas &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.066028
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.066028 & -- \\
 71 & Ammonia, with HCN, from molecules, ε = 10 &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.077195
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.077195 & -- \\
 72 & Ammonia, with HCN, from ions, ε = 10 &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.070823
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.070823 & -- \\
 73 & Ammonia, with HCN, from molecules, ε = 40 &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.078591
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.078591 & -- \\
 74 & Ammonia, with HCN, from ions, ε = 40 &
-CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3/6-31+G(d) & −150.076613
-& -- \\
+CH\textsubscript{4}N\textsubscript{2} & B3LYP-D3(BJ)/6-31+G(d) &
+−150.076613 & -- \\
 75 & Neutral chain, 5 C, with HCN, from molecules, gas &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.435018 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.435018 & -- \\
 76 & Neutral chain, 5 C, with HCN, from ions, gas &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.435081 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.435081 & -- \\
 77 & Neutral chain, 5 C, with HCN, from molecules, ε = 10 &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.455305 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.455305 & -- \\
 78 & Neutral chain, 5 C, with HCN, from ions, ε = 10 &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.461917 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.461917 & -- \\
 79 & Neutral chain, 5 C, with HCN, from molecules, ε = 40 &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.458133 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.458133 & -- \\
 80 & Neutral chain, 5 C, with HCN, from ions, ε = 40 &
 C\textsubscript{6}H\textsubscript{9}N\textsubscript{3} &
-B3LYP-D3/6-31+G(d) & −398.468644 & -- \\
+B3LYP-D3(BJ)/6-31+G(d) & −398.468644 & -- \\
 81 & DBU & C\textsubscript{9}H\textsubscript{16}N\textsubscript{2} &
 GFN2-xTB & −33.309727 & 1.9 \\
 82 & DBU with a proton &
@@ -1711,7 +1763,96 @@ for which vibrations were not calculated. For the shapes added for
 Tables S15 and S19, vibrations were calculated only at the top of the
 turn in the short azo compound. For the pairs with HCN, the energy is
 the one with def2-TZVPD, and ε is the dielectric constant. In the
-tetrazine, only the ring and the C--C bond lengths were optimized.}
+tetrazine, only the ring and the C--C bond lengths were optimized. Four
+molecules appear twice because they belong to two sets: numbers 12 and
+19, 13 and 18, 14 and 21, and 40 and 49. The two shapes in each pair
+agree within 0.01 Å.}
+
+\needspace{12\baselineskip}
+
+\hypertarget{further-5-carbon-chains}{%
+\section{16. Further 5-carbon chains}\label{further-5-carbon-chains}}
+
+The best mixture in the paper leans on the C2,C4 dimethyl chain, which
+is strained. This section tests whether another chain can take its
+place. All 5-carbon chains with no methyl group, with one, or with two
+on carbon atoms were built in every pattern of cis and trans bonds, and
+optimized with GFN2-xTB. Those within 25 kJ/mol of the best shape of the
+same molecule, 90 in all, had their bands calculated in the same way as
+the family in Table S8. Table S22 lists the ones between 430 and 450 nm.
+
+\textbf{Table S22. Chains that could stand in for the C2,C4 dimethyl
+chain}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.2170}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1069}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0660}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0786}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1069}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1132}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1289}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0912}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.0912}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Methyls
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Twist
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+nm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\emph{f}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Above best shape
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Above best isomer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Misfit, 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+0.05
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+0.10
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+no replacement & & & & & & 0.064 & 0.049 & 0.029 \\
+N & \texttt{tctc} & 431 & 0.85 & 20 & 27 & 0.059 & 0.032 & 0.012 \\
+C1, C5 & \texttt{cttc} & 431 & 0.83 & 13 & 13 & 0.059 & 0.032 & 0.012 \\
+C1, C3 & \texttt{cttc} & 431 & 0.75 & 19 & 44 & 0.057 & 0.030 & 0.012 \\
+N & \texttt{ctct} & 434 & 0.87 & 20 & 28 & 0.038 & 0.019 & 0.012 \\
+C2, C3 & \texttt{cttt} & 435 & 0.72 & 11 & 57 & 0.036 & 0.018 & 0.012 \\
+C1, C3 & \texttt{ttcc} & 435 & 0.48 & 23 & 47 & 0.033 & 0.017 & 0.012 \\
+C1, C3 & \texttt{cctc} & 436 & 0.54 & 19 & 43 & 0.031 & 0.017 & 0.012 \\
+C2, C4 & \texttt{tttc} & 436 & 0.73 & 10 & 65 & 0.029 & 0.016 & 0.012 \\
+C1, C4 & \texttt{tttc} & 436 & 0.75 & 9 & 30 & 0.028 & 0.016 & 0.012 \\
+C1, C3 & \texttt{ctcc} & 437 & 0.50 & 21 & 46 & 0.025 & 0.015 & 0.012 \\
+C2 & \texttt{tctc} & 438 & 0.71 & 14 & 38 & 0.024 & 0.014 & 0.012 \\
+C1, C2 & \texttt{tctc} & 438 & 0.69 & 22 & 47 & 0.023 & 0.014 & 0.012 \\
+C2, C3 & \texttt{tctc} & 439 & 0.64 & 17 & 64 & 0.021 & 0.013 & 0.012 \\
+C1, C4 & \texttt{ctct} & 441 & 0.73 & 9 & 31 & 0.020 & 0.013 & 0.012 \\
+C1, C2 & \texttt{ctct} & 441 & 0.70 & 23 & 48 & 0.019 & 0.013 & 0.012 \\
+C2, C4 & \texttt{tctc} & 444 & 0.68 & 9 & 63 & 0.018 & 0.013 & 0.012 \\
+C2 & \texttt{cttc} & 445 & 0.66 & 23 & 46 & 0.018 & 0.013 & 0.012 \\
+C1, C2 & \texttt{cctt} & 445 & 0.56 & 18 & 43 & 0.018 & 0.013 & 0.012 \\
+C1, C2 & \texttt{cttc} & 446 & 0.69 & 22 & 47 & 0.018 & 0.013 & 0.012 \\
+C2, C4 & \texttt{tcct} & 447 & 0.42 & 9 & 63 & 0.018 & 0.013 & 0.012 \\
+C1, C4 & \texttt{cttc} & 447 & 0.69 & 16 & 38 & 0.018 & 0.013 & 0.012 \\
+C2, C3 & \texttt{ctct} & 448 & 0.57 & 18 & 65 & 0.018 & 0.013 & 0.012 \\
+\end{longtable}
+
+\emph{The first line is the family of Table S8 without that chain. In
+each other line, one chain was put in its place. Misfits are in
+L/(g·cm), for a disorder of 0, 0.05, and 0.10 eV. With the family as it
+is in Table S8, they are 0.027, 0.015, and 0.012. Energies are in
+kJ/mol, above the best shape of the same molecule and above the best
+shape of any isomer in this set. The C2,C4 lines are the strained
+molecule itself, for comparison. Every chain with its band at 434 nm or
+beyond restores the fit at 0.05 eV. An error of 0.1 eV in a calculated
+position is 15 nm here, so the exact order of these chains means little.
+The coordinates are in the repository.}
 
 \hypertarget{references}{%
 \section{References}\label{references}}
