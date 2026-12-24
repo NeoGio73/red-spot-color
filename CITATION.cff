@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite it as below."
 type: software
+version: 1.0.0
+date-released: 2026-12-24
 title: "What makes the Great Red Spot red? Calculations and data"
 abstract: >-
   Quantum-chemistry tests of the molecules that could color the red solid made from ammonia and

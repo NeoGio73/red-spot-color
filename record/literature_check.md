@@ -25,7 +25,7 @@ Literature check for the Red Spot color project, December 22, 2026.
 ## Who else is working on it
 
 - **NASA Ames** has made two new red materials, from ammonia with methane and from ammonia with acetylene, and measured how they absorb and bend light ([Jovanović 2025](https://doi.org/10.5194/epsc-dps2025-1347), conference abstract). The abstract reports no chemical composition.
-- The same group plans X-ray absorption measurements on a Jupiter material made from ammonia, methane and hydrogen ([Sciamma-O'Brien 2026](https://doi.org/10.5194/epsc2026-1278), conference abstract). That could show which bonds nitrogen forms.
+- The same group has used X-ray absorption on a Jupiter material made from ammonia, methane and hydrogen, without results so far ([Sciamma-O'Brien 2026](https://doi.org/10.5194/epsc2026-1278), conference abstract). That method could show which bonds nitrogen forms.
 - One group has calculated spectra for Jupiter's color, but for ammonium hydrosulfide and related molecules, not for organic ones ([Francisco 2019](https://doi.org/10.15278/isms.2019.th01), conference abstract).
 
 ## How this was searched

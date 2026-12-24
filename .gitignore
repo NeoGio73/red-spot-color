@@ -6,12 +6,10 @@ __pycache__/
 orca/RedSpot_ORCA/**/*.gbw
 orca/RedSpot_ORCA/**/*.tmp*
 orca/RedSpot_ORCA/**/*.densities*
-paper/tex/*
-!paper/tex/manuscript.tex
-!paper/tex/refs.bib
-paper/manuscript.docx
 paper/doc/
-!paper/manuscript.pdf
-!paper/supporting_information.pdf
-!paper/tex/si.tex
-paper/supporting_information.docx
+# the text of the paper is kept elsewhere
+paper/manuscript.*
+paper/si.md
+paper/open_items.md
+paper/supporting_information.*
+paper/tex/

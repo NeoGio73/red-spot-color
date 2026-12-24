@@ -1,4 +1,4 @@
-"""Builds the manuscript from manuscript.md, references.json and the saved results.
+"""Works out every number and Tables 2 to 5 of the paper from the saved results. The text of the paper is not in this repository; without it, the script prints the numbers and stops.
 usage: python build.py            writes manuscript.pdf (needs pandoc, pdflatex and the achemso class) and doc/*.md, the same text for the shared doc
 Tables 3 to 5 and the numbers written as @@NAME@@ are filled in from ../calculations, so they always agree with the scripts there."""
 import contextlib, io, json, os, re, shutil, subprocess, sys
@@ -48,6 +48,7 @@ V.update(DBUOVER=f'{over:.0f}', GCOR=f'{five(-io["V5", 40.]["against"]-over)}', 
 print({k: V[k] for k in ('BROT', 'BAB', 'BH', 'BDIF', 'P10C', 'P40C', 'P10N', 'P40N', 'G5', 'G7', 'DBUOVER', 'GCOR', 'DBUC', 'CHPK')}, B_['half'])
 V['EQUIV'] = f'{.1/(R["chain family, any amounts, "+T5][1][2:].sum()/100):.0f}'                                    # micrograms of the solid whose color equals 0.1 micrograms of chains
 print('ranges:', {k: V[k] for k in ('CSH', 'C1', 'O1', 'C2NM', 'O2CNM', 'C2MF', 'O2CMF', 'ABCR', 'ABCE', 'ABCF', 'ABCFS', 'SHC', 'MAXAZC', 'MCR', 'CISR', 'O2SH', 'O2MF', 'FAM8', 'MINCH8', 'MINCH')}, 'every:', [round(e, 1) for e in every])
+if not os.path.exists(H+'/manuscript.md'): print('\nNumbers in the paper:', {k: v for k, v in V.items() if 'TABLE' not in k}, *(f'\n{k}\n{v}' for k, v in V.items() if 'TABLE' in k), sep='\n'); sys.exit()
 s = open(H+'/manuscript.md').read(); s = re.sub(r'<!--.*?-->\s*', '', s, flags=re.S).replace("'", '’')
 for k, v in V.items(): s = s.replace(f'@@{k}@@', v)
 REF = json.load(open(H+'/references.json')); order = []

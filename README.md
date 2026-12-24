@@ -1,8 +1,8 @@
 # What makes the Great Red Spot red?
 
-Ultraviolet light turns ammonia and acetylene into a reddish solid whose color matches Jupiter's storm (Carlson et al., 2016). Nobody has shown which molecules in that solid make the color. This repository holds quantum-chemistry tests of candidate molecules, and the research paper about them.
+Ultraviolet light turns ammonia and acetylene into a reddish solid whose color matches Jupiter's storm (Carlson et al., 2016). Nobody has shown which molecules in that solid make the color. This repository holds quantum-chemistry tests of candidate molecules: the code, the data, and the figures.
 
-**Status:** unpublished work in progress, December 2026. John Picione, Daytona State College.
+**Status:** version 1.0.0, December 2026. The research paper about this work is being submitted to a journal, and its text is not included here. John Picione, Daytona State College.
 
 ## Results so far
 
@@ -61,7 +61,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 | --- | --- |
 | `calculations/` | `screen/`: 14 small molecules in one fixed shape. `lab_film/`: curves read from two papers. `vibration/`: vibrating shapes of nine molecules. `mixture/`: families of charged chains and cis azo compounds, the mixture fits, and a test of 90 further 5-carbon chains. `mass_spectrum/`: peaks of the published mass spectrum compared with the chains. `proton_transfer/`: how strongly the chains hold their proton, and whether hydrogen cyanide can give them one in polar surroundings (`polar.py`). `barrier/`: how the short cis azo compound turns back to trans. `figures.py` redraws the first three figures. `method_check/`: TDA against full TD-DFT, and the effect of diffuse functions. `azobenzene.py`: calculated bands against measured ones. `orca_check/`: the comparison with ORCA. `si_figures.py`: the figures of the Supporting Information. `storm_model.py`: the comparison with the storm. `shapes.json`: all shapes with their energies. |
 | `figures/` | The figures. |
-| `paper/` | The manuscript draft. `manuscript.md` is the text, and `build.py` fills in the numbers and makes the PDF. `si.md` and `build_si.py` do the same for the Supporting Information, and `red_spot_shapes.xyz` holds all 82 molecular shapes. `toc.py` draws the small picture for the table of contents. |
+| `paper/` | What the paper needs besides its text. `red_spot_shapes.xyz` holds all 82 molecular shapes. `build.py` prints every number in the paper, and `build_si.py` prints every table of the Supporting Information. `structures.py` draws the molecules, and `toc.py` draws the small picture for the table of contents. |
 | `orca/` | Input files (`RedSpot_ORCA/`) and results (`results/`) of the independent check with ORCA. |
 | `record/` | `literature_check.md` says what has been published about the red molecules. `notebook.ipynb` holds every calculation in the order it was run, including attempts that were later replaced. It is a record and will not run from start to finish. |
 
@@ -75,6 +75,7 @@ Ultraviolet light turns ammonia and acetylene into a reddish solid whose color m
 4. `python calculations/mass_spectrum/peaks.py`
 5. `python calculations/azobenzene.py`
 6. `python calculations/orca_check/orca_check.py`
+7. `python paper/build.py` and `python paper/build_si.py` print the numbers of the paper and the tables of its Supporting Information.
 
 **Repeat the calculations.** These need PySCF, which runs on Linux or macOS (on Windows, use WSL).
 
@@ -110,7 +111,6 @@ The papers are copyrighted and are not included.
 | --- | --- | --- |
 | MIT | `LICENSE` | All code: every `.py` file, wherever it is. |
 | CC BY 4.0 | `LICENSE-CONTENT` | Data, figures, molecular shapes, ORCA inputs and outputs, everything in `record/`, and this README. |
-| None, all rights reserved | | The text and layout of the research paper and its Supporting Information in `paper/`, because the paper is going to a journal. The molecular shapes in `paper/red_spot_shapes.xyz` are under CC BY 4.0. |
 
 Some files in `calculations/lab_film/` and `calculations/mass_spectrum/` hold values read from figures in published papers (Blout and Fields 1948; Carlson et al. 2016). Those values belong to their sources. Please cite the original papers when you use them.
 

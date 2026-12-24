@@ -1,4 +1,4 @@
-"""Builds the Supporting Information from si.md and the saved results.
+"""Makes every table of the Supporting Information from the saved results, and red_spot_shapes.xyz. The text of the Supporting Information is not in this repository; without it, the script prints the tables and stops.
 usage: python build_si.py      writes supporting_information.pdf (needs pandoc and xelatex), supporting_information.docx and red_spot_shapes.xyz
 Every table is made here from ../calculations, with the same functions that the paper uses."""
 import contextlib, io, json, os, re, shutil, subprocess, sys
@@ -114,6 +114,7 @@ MO = RP.members(); mis = lambda q: tuple(f'{r:.3f}' for r, _ in q); shE = {q['id
 V['S_MORE'] = tab(['Methyls', 'Twist', 'nm', '*f*', 'Above best shape', 'Above best isomer', 'Misfit, 0', '0.05', '0.10'], [('no replacement', '', '', '', '', '', *mis(RP.fits()))]+[(m['methyls'], code(m['twist']), f"{m['nm']:.0f}", f"{m['f'][0]:.2f}", f"{m['above']:.0f}", f"{m['isomer']:.0f}", *mis(RP.fits([m]))) for m in sorted(MO, key=lambda m: m['nm']) if RP.LOW <= m['nm'] <= RP.HIGH], 'llrrrrrrr')
 V.update(NMORE=str(len(MO)), FAM3='{}, {}, and {}'.format(*mis(RP.fits(drop=False))), STRAIN=f"{2625.4996*(shE['C5_24Me']-shE['C5_15Me']):.0f}")
 # ---------------------------------------------------------------- text, references, PDF and Word file
+if not os.path.exists(H+'/si.md'): print(*(f'\n{k}\n{v}' for k, v in V.items()), sep='\n'); sys.exit()
 s = re.sub(r'<!--.*?-->\s*', '', open(H+'/si.md').read(), flags=re.S).replace("'", '’')
 for k, v in V.items(): s = s.replace(f'@@{k}@@', v)
 assert '@@' not in s, re.findall(r'@@\w+@@', s)

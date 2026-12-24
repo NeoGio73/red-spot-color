@@ -7,9 +7,7 @@ repository (README.md says which paths) are licensed under the Creative Commons
 Attribution 4.0 International Public License, reproduced below and available at
 https://creativecommons.org/licenses/by/4.0/legalcode.
 
-Not covered: the text and layout of the research paper and its Supporting
-Information in paper/ (all rights reserved, because the paper is going to a
-journal), and values that were read from figures in other people's papers, which
+Not covered: values that were read from figures in other people's papers, which
 belong to their sources (README.md lists them).
 Code is licensed separately (LICENSE, MIT).
 
