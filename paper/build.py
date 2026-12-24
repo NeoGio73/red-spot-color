@@ -71,7 +71,7 @@ for i, p in enumerate(parts): open(f'{H}/doc/{i+1:02d}_{re.sub("[^a-z]+", "_", n
 open(f'{H}/doc/{len(parts)+1:02d}_references.md', 'w').write('## References\n\n'+uni(chem('\n'.join(reflist)))+'\n')
 # the same text as a Word file with the pictures in place, which the shared doc can import
 TITLE = "Which Molecules Could Redden Jupiter's Great Red Spot? A Computational Test of Azines, Azo Compounds, and Charged Polymethine Chains"
-word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 10, December 23, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
+word = '# '+TITLE+'\n\nJohn Picione, Daytona State College\n\n*Draft 11, December 24, 2026, for ACS Earth and Space Chemistry*\n\n'+open(H+'/open_items.md').read()+'\n'+'\n\n'.join(doc_keep(p) for p in parts)+'\n\n## References\n\n'+uni(chem('\n'.join(reflist)))+'\n'
 subprocess.run(['pandoc', '-f', 'markdown-smart-implicit_figures-citations', '-o', H+'/manuscript.docx'], input=word, text=True, check=True)
 # ---------------------------------------------------------------- the PDF in the journal's layout
 def tex(t): return subprocess.run(['pandoc', '-f', 'markdown-smart-citations+superscript+subscript-implicit_figures', '-t', 'latex', '--shift-heading-level-by=-1', '--wrap=none'], input=t, capture_output=True, text=True, check=True).stdout
@@ -100,8 +100,8 @@ t = r'''\documentclass[journal=aesccq,manuscript=article,layout=twocolumn]{achem
 \renewcommand{\topfraction}{.9}\renewcommand{\dbltopfraction}{.9}\renewcommand{\textfraction}{.06}\renewcommand{\floatpagefraction}{.75}\renewcommand{\dblfloatpagefraction}{.75}
 \begin{document}
 \begin{abstract}
-'''+ab+'\n\\end{abstract}\n'+'\n'.join(body(sec[n]) for n in main)+'\n'+'\n'.join(body(sec[n]).replace('\\section{', '\\section*{') for n in back)+'\n\\bibliography{refs}\n\\end{document}\n'
-W_ = H+'/tex'; os.makedirs(W_, exist_ok=True); [shutil.copy(H+'/../'+f, W_) for f in re.findall(r'\((figures/\S+?)\)', s)]; open(W_+'/manuscript.tex', 'w').write(t); open(W_+'/refs.bib', 'w').write('\n\n'.join(bib))
+'''+ab+'\n\\end{abstract}\n'+'\n'.join(body(sec[n]) for n in main)+'\n'+'\n'.join(body(sec[n]).replace('\\section{', '\\section*{') for n in back)+'\n\\begin{tocentry}\n\\includegraphics[width=3.25in]{toc_graphic.png}\n\\end{tocentry}\n\\bibliography{refs}\n\\end{document}\n'
+W_ = H+'/tex'; os.makedirs(W_, exist_ok=True); [shutil.copy(H+'/../'+f, W_) for f in re.findall(r'\((figures/\S+?)\)', s)+['figures/toc_graphic.png']]; open(W_+'/manuscript.tex', 'w').write(t); open(W_+'/refs.bib', 'w').write('\n\n'.join(bib))
 if '--no-pdf' not in sys.argv:
     r = subprocess.run(['latexmk', '-g', '-pdf', '-interaction=nonstopmode', '-halt-on-error', '-pdflatex=pdflatex -no-shell-escape %O %S', 'manuscript.tex'], cwd=W_, capture_output=True, text=True, errors='replace'); print(r.stdout[-1500:] if r.returncode else 'PDF built'); 
     if not r.returncode: os.replace(W_+'/manuscript.pdf', H+'/manuscript.pdf')

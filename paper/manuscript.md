@@ -261,4 +261,4 @@ The statements about color rest on gas-phase calculations. They hold with diffus
 
 This work received no funding.
 
-**Use of AI.** Claude Opus 5.6 (Anthropic) was used in December 2026, at the direction of the author, to propose candidate molecules, write and run the calculation and analysis code, prepare the figures, search the literature, and draft the text. The author ran the independent ORCA calculations. The author reviewed the scientific claims, data interpretations, equations, and cited references for accuracy, and takes full responsibility for the content of this publication. [OPEN: finish this review before submission]
+**Use of AI.** Claude Opus 5.6 (Anthropic) was used in December 2026, at the direction of the author, to propose candidate molecules, write and run the calculation and analysis code, prepare the figures, search the literature, and draft the text. The author ran the independent ORCA calculations. The author reviewed the scientific claims, data interpretations, equations, and cited references for accuracy, and takes full responsibility for the content of this publication.
