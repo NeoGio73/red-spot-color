@@ -104,4 +104,16 @@ The papers are copyrighted and are not included.
 - Measured streptocyanine dyes, as tabulated in *Phys. Sci. Rev.* https://www.degruyterbrill.com/document/doi/10.1515/psr-2020-0145/html
 - Measured azobenzene bands. https://www.rsc.org/suppdata/c7/pp/c7pp00314e/c7pp00314e2.pdf
 
+## License and citation
+
+| License | File | Covers |
+| --- | --- | --- |
+| MIT | `LICENSE` | All code: every `.py` file, wherever it is. |
+| CC BY 4.0 | `LICENSE-CONTENT` | Data, figures, molecular shapes, ORCA inputs and outputs, everything in `record/`, and this README. |
+| None, all rights reserved | | The text and layout of the research paper and its Supporting Information in `paper/`, because the paper is going to a journal. The molecular shapes in `paper/red_spot_shapes.xyz` are under CC BY 4.0. |
+
+Some files in `calculations/lab_film/` and `calculations/mass_spectrum/` hold values read from figures in published papers (Blout and Fields 1948; Carlson et al. 2016). Those values belong to their sources. Please cite the original papers when you use them.
+
+To cite this repository, see `CITATION.cff`.
+
 The code was written with AI assistance (Claude).

@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+type: software
+title: "What makes the Great Red Spot red? Calculations and data"
+abstract: >-
+  Quantum-chemistry tests of the molecules that could color the red solid made from ammonia and
+  acetylene, the leading laboratory model for the color of Jupiter's Great Red Spot. Contains the
+  code, the calculated absorption bands with vibration, the mixture fits, the comparison with the
+  published mass spectrum, the proton-transfer calculations, an independent check with ORCA 6.1.1,
+  and the coordinates of 82 molecular shapes.
+authors:
+  - given-names: John
+    family-names: Picione
+    affiliation: Daytona State College
+    orcid: "https://orcid.org/0009-0007-9182-9664"
+repository-code: "https://github.com/NeoGio73/red-spot-color"
+keywords:
+  - Jupiter
+  - Great Red Spot
+  - astrochemistry
+  - chromophores
+  - time-dependent density functional theory
+  - cyanine dyes
+  - azo compounds
+  - ammonia
+  - acetylene
+license:
+  - MIT
+  - CC-BY-4.0

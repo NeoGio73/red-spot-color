@@ -1,0 +1,24 @@
+{
+  "title": "What makes the Great Red Spot red? Calculations and data",
+  "upload_type": "software",
+  "description": "<p>Quantum-chemistry tests of the molecules that could color the red solid made from ammonia and acetylene, the leading laboratory model for the color of Jupiter's Great Red Spot: code, calculated absorption bands with vibration, mixture fits, the comparison with the published mass spectrum, proton-transfer calculations, an independent check with ORCA 6.1.1, and the coordinates of 82 molecular shapes.</p><p>Licenses: code MIT (LICENSE); data and figures CC BY 4.0 (LICENSE-CONTENT). The text of the research paper in paper/ is not covered.</p>",
+  "creators": [
+    {
+      "name": "Picione, John",
+      "affiliation": "Daytona State College",
+      "orcid": "0009-0007-9182-9664"
+    }
+  ],
+  "keywords": [
+    "Jupiter",
+    "Great Red Spot",
+    "astrochemistry",
+    "chromophores",
+    "TD-DFT",
+    "cyanine dyes",
+    "azo compounds"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "language": "eng"
+}
